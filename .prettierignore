@@ -1,0 +1,17 @@
+node_modules
+vendor
+public/build
+storage
+.agents
+.claude
+*.md
+composer.json
+composer.lock
+package-lock.json
+boost.json
+opencode.json
+.mcp.json
+resources/views
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder

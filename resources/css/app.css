@@ -1,0 +1,436 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@source "../views/**/*.blade.php";
+@source "../js/**/*.tsx";
+@source "../js/**/*.ts";
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #ffd100;
+  --color-brand-dark: #ffd100;
+  --color-surface: #ffffff;
+  --color-surface-dark: #0a0a0a;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f3f0, #0a0a0a);
+  --panel: light-dark(#ffffff, #141414);
+  --panel-alt: light-dark(#e9e9e5, #1d1d1d);
+  --text: light-dark(#0a0a0a, #f5f5f5);
+  --muted: light-dark(#595959, #a3a3a3);
+  --border: light-dark(#d4d4ce, #2c2c2c);
+  --primary: light-dark(#0a0a0a, #ffd100);
+  --primary-contrast: light-dark(#ffffff, #0a0a0a);
+  --accent: #ffd100;
+  --accent-contrast: #0a0a0a;
+  --danger: light-dark(#c8102e, #ff6b6b);
+  --danger-contrast: light-dark(#ffffff, #2a0000);
+  --ok: light-dark(#1a7f37, #4ade80);
+  --hover: light-dark(#ecece8, #202020);
+  --focus: light-dark(#0a0a0a, #ffd100);
+}
+
+:root:has(head meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+:root:has(head meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+}
+
+/*
+ * Keep element defaults in the base layer so Tailwind utilities can override
+ * them. Unlayered rules beat every @layer, which made link text ignore
+ * text-[var(--primary-contrast)] and turn yellow-on-yellow in dark mode.
+ */
+@layer base {
+  a {
+    color: var(--primary);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Keep touch targets usable without changing the desktop density. */
+@media (pointer: coarse) {
+  :where(
+    button,
+    select,
+    textarea,
+    input:not([type='checkbox'], [type='radio']),
+    [role='button'],
+    nav a,
+    label:has(input[type='checkbox'], input[type='radio'])
+  ) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Barlow Condensed has a distinct x-height; keep fallback sizing stable. */
+.font-display {
+  font-family: var(--font-display);
+  font-size-adjust: 0.52;
+  letter-spacing: -0.01em;
+}
+.display-title {
+  font-family: var(--font-display);
+  font-size-adjust: 0.52;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Public hero uses a CSS tread-band pattern as a no-image fallback. */
+.public-hero {
+  background-color: #0a0a0a;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255, 209, 0, 0.14) 0 12px, transparent 12px 34px),
+    radial-gradient(circle at 30% 20%, rgba(255, 209, 0, 0.18), transparent 55%);
+  color: #f5f5f5;
+}
+.public-hero-cover {
+  background-position: center;
+  background-size: cover;
+}
+.tread-band {
+  background-image: repeating-linear-gradient(45deg, var(--accent) 0 10px, transparent 10px 22px);
+}
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Account menu popover: positioned from JS so it stays tethered without anchor positioning. */
+.app-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-inline-size: 16rem;
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+  max-block-size: min(28rem, calc(100dvh - 1rem));
+  overflow: auto;
+  padding: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+@supports selector(:popover-open) {
+  .app-menu {
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition:
+      opacity 120ms ease,
+      translate 120ms ease,
+      display 120ms allow-discrete,
+      overlay 120ms allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+  .app-menu:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .app-menu:popover-open {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-menu {
+    transition: none;
+  }
+}
+
+.app-dialog {
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  opacity: 0;
+  transform: translateY(-0.5rem) scale(0.98);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    display 180ms allow-discrete,
+    overlay 180ms allow-discrete;
+  transition-behavior: allow-discrete;
+}
+.app-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .app-dialog[open] {
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-dialog {
+    transition: none;
+  }
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--danger);
+}
+
+.drawer-scroller {
+  display: grid;
+  grid-template-columns: min(20rem, 85vw) 100%;
+  overflow-x: auto;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+.drawer-scroller::after {
+  content: '';
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+.drawer-sheet {
+  scroll-snap-align: start;
+  height: 100svh;
+  overflow-y: auto;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+dialog.app-drawer {
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+dialog.app-drawer::backdrop {
+  background: #000;
+  opacity: calc(var(--drawer-backdrop) / 2);
+}
+@supports (animation-timeline: scroll()) {
+  dialog.app-drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer linear both;
+    animation-timeline: --drawer-fade;
+  }
+  dialog.app-drawer .drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @keyframes fade-drawer {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+.toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  z-index: 60;
+  max-inline-size: min(24rem, calc(100vw - 2rem));
+}
+.toast {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  min-width: 16rem;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+.toast[data-type='success'] {
+  border-color: var(--ok);
+}
+.toast[data-type='error'] {
+  border-color: var(--danger);
+}
+
+.catalog-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 75vh);
+  container-type: inline-size;
+}
+.catalog-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  inline-size: 100%;
+  font-size: 0.875rem;
+}
+.catalog-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--panel);
+}
+.catalog-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+.catalog-table th,
+.catalog-table td {
+  padding: 0.75rem;
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: middle;
+}
+.catalog-table td {
+  max-inline-size: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.catalog-table td.catalog-actions-cell {
+  max-inline-size: none;
+  overflow: visible;
+  white-space: normal;
+}
+[data-density='compact'] .catalog-table {
+  font-size: 0.8125rem;
+}
+[data-density='compact'] .catalog-table th,
+[data-density='compact'] .catalog-table td {
+  padding-block: 0.375rem;
+}
+@container (width < 42rem) {
+  .catalog-table,
+  .catalog-table thead,
+  .catalog-table tbody,
+  .catalog-table tr,
+  .catalog-table th,
+  .catalog-table td {
+    display: block;
+  }
+  .catalog-table thead {
+    display: none;
+  }
+  .catalog-table tr {
+    margin-block-end: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+  .catalog-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    border-block-end: 1px solid var(--border);
+  }
+  .catalog-table td {
+    max-inline-size: none;
+    white-space: normal;
+    border-block-end: 1px solid var(--border);
+  }
+  .catalog-table td::before {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .catalog-table td:nth-child(2)::before {
+    content: var(--label-2, '');
+  }
+  .catalog-table td:nth-child(3)::before {
+    content: var(--label-3, '');
+  }
+  .catalog-table td:nth-child(4)::before {
+    content: var(--label-4, '');
+  }
+  .catalog-table td:nth-child(5)::before {
+    content: var(--label-5, '');
+  }
+  .catalog-table td:nth-child(6)::before {
+    content: var(--label-6, '');
+  }
+  .catalog-table td:nth-child(7)::before {
+    content: var(--label-7, '');
+  }
+  .catalog-table td:nth-child(8)::before {
+    content: var(--label-8, '');
+  }
+  .catalog-table td:nth-child(9)::before {
+    content: var(--label-9, '');
+  }
+  .catalog-table td:nth-child(10)::before {
+    content: var(--label-10, '');
+  }
+  .catalog-table td:nth-child(11)::before {
+    content: var(--label-11, '');
+  }
+  .catalog-table td:nth-child(12)::before {
+    content: var(--label-12, '');
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}

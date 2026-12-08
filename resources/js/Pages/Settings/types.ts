@@ -1,0 +1,20 @@
+export type SettingsFormValues = {
+  company_name: string;
+  nit: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
+  mission: string;
+  vision: string;
+  social_facebook: string;
+  social_instagram: string;
+  social_whatsapp: string;
+  qr_reference: string;
+  receipt_footer: string;
+  interest_rate: string;
+  credit_frequency: 'monthly' | 'biweekly';
+  qr_image: File | undefined;
+  logo_image: File | undefined;
+  hero_image: File | undefined;
+};
