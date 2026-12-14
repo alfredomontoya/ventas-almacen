@@ -18,5 +18,7 @@ class WarehouseSeeder extends Seeder
                 'active' => true,
             ]
         );
+
+        Warehouse::factory()->count(10)->create();
     }
 }
