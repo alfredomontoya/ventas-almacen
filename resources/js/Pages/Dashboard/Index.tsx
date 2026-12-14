@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+﻿import { Head } from '@inertiajs/react';
 import { lazy, Suspense } from 'react';
 import AppLayout from '@/Components/Layouts/AppLayout';
 import { Card } from '@/Components/ui/Card';
@@ -22,13 +22,13 @@ function ChartsSkeleton() {
       </p>
       <div
         aria-hidden="true"
-        className="h-80 rounded-xl border border-[var(--border)] bg-[var(--panel)] motion-safe:animate-pulse xl:col-span-2"
+        className="h-80 animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--panel)] xl:col-span-2"
       />
       {[0, 1, 2, 3].map((item) => (
         <div
           key={item}
           aria-hidden="true"
-          className="h-80 rounded-xl border border-[var(--border)] bg-[var(--panel)] motion-safe:animate-pulse"
+          className="h-80 animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--panel)]"
         />
       ))}
     </div>
@@ -39,7 +39,7 @@ export default function Dashboard({ cards, charts, filters }: Props) {
   return (
     <AppLayout title="Dashboard">
       <Head title="Dashboard" />
-      <div className="space-y-4">
+      <div className="space-y-6">
         <Card title="Filtros por fecha">
           <DashboardFilters filters={filters} />
         </Card>

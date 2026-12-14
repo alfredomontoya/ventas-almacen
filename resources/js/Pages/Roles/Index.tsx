@@ -5,9 +5,11 @@ import { Card } from '@/Components/ui/Card';
 import { Button } from '@/Components/ui/Button';
 import { Input } from '@/Components/ui/Input';
 import { Label } from '@/Components/ui/Label';
-import { Dialog } from '@/Components/Common/Dialog';
 import { ConfirmDialog } from '@/Components/Common/ConfirmDialog';
+import { DetailDialog } from '@/Components/Common/DetailDialog';
+import { Dialog } from '@/Components/Common/Dialog';
 import { FieldError } from '@/Components/Common/FieldError';
+import { DeleteAction, EditAction, RowActions, ViewAction } from '@/Components/Common/RowActions';
 import { useCan } from '@/Lib/can';
 
 type Role = { id: number; name: string; permissions_count: number; users_count: number; permissions: string[] };
@@ -16,6 +18,7 @@ type Props = { roles: Role[]; permissionGroups: Record<string, string[]> };
 export default function RolesIndex({ roles, permissionGroups }: Props) {
   const can = useCan();
   const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState<Role | null>(null);
   const [editing, setEditing] = useState<Role | null>(null);
   const [deleting, setDeleting] = useState<Role | null>(null);
   const form = useForm<{ name: string; permissions: string[] }>({ name: '', permissions: [] });
@@ -68,17 +71,14 @@ export default function RolesIndex({ roles, permissionGroups }: Props) {
                   <td className="p-2">{r.name}</td>
                   <td className="p-2">{r.permissions_count}</td>
                   <td className="p-2">{r.users_count}</td>
-                  <td className="flex gap-2 p-2">
-                    {can('roles.edit') && (
-                      <Button variant="ghost" onClick={() => openEdit(r)}>
-                        Editar
-                      </Button>
-                    )}
-                    {can('roles.delete') && r.name !== 'Superadministrador' && (
-                      <Button variant="danger" onClick={() => setDeleting(r)}>
-                        Eliminar
-                      </Button>
-                    )}
+                  <td className="p-2">
+                    <RowActions>
+                      <ViewAction subject={r.name} onClick={() => setViewing(r)} />
+                      {can('roles.edit') && <EditAction subject={r.name} onClick={() => openEdit(r)} />}
+                      {can('roles.delete') && r.name !== 'Superadministrador' && (
+                        <DeleteAction subject={r.name} onClick={() => setDeleting(r)} />
+                      )}
+                    </RowActions>
                   </td>
                 </tr>
               ))}
@@ -86,6 +86,32 @@ export default function RolesIndex({ roles, permissionGroups }: Props) {
           </table>
         </div>
       </Card>
+      <DetailDialog
+        open={viewing !== null}
+        onClose={() => setViewing(null)}
+        title={viewing ? viewing.name : 'Detalle de rol'}
+        fields={
+          viewing
+            ? [
+                { label: 'Nombre', value: viewing.name },
+                { label: 'Permisos', value: viewing.permissions_count },
+                { label: 'Usuarios', value: viewing.users_count }
+              ]
+            : []
+        }
+      >
+        {viewing && viewing.permissions.length > 0 && (
+          <div className="mt-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Permisos asignados</p>
+            <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+              {viewing.permissions.map((permission) => (
+                <li key={permission}>{permission}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </DetailDialog>
+
       <Dialog open={open} onClose={() => setOpen(false)} title={editing ? 'Editar rol' : 'Nuevo rol'}>
         <form onSubmit={submit} className="space-y-4" noValidate>
           <div>

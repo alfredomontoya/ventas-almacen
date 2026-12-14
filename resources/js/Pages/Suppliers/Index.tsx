@@ -30,6 +30,7 @@ export default function SuppliersIndex({ suppliers: records, filters }: Props) {
         canEdit={can('suppliers.edit')}
         canToggle={can('suppliers.toggle')}
         onCreate={dialogs.openCreate}
+        onView={dialogs.openView}
         onEdit={dialogs.openEdit}
         onToggle={dialogs.setToggleItem}
       />
@@ -37,6 +38,17 @@ export default function SuppliersIndex({ suppliers: records, filters }: Props) {
         dialogs={dialogs}
         createTitle="Nuevo proveedor"
         editTitle="Editar proveedor"
+        detailTitle={(record) => record.name}
+        detailFields={(record) => [
+          { label: 'Nombre', value: record.name },
+          { label: 'NIT', value: record.nit },
+          { label: 'Contacto', value: record.contact_person },
+          { label: 'Teléfono', value: record.phone },
+          { label: 'Correo', value: record.email },
+          { label: 'Dirección', value: record.address },
+          { label: 'Notas', value: record.notes },
+          { label: 'Estado', value: record.active ? 'Activo' : 'Inactivo' }
+        ]}
         renderForm={(record, close) => <SupplierForm record={record} onSuccess={close} onCancel={close} />}
       />
     </AppLayout>

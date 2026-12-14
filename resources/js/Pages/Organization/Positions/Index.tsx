@@ -6,10 +6,12 @@ import { Button } from '@/Components/ui/Button';
 import { Input } from '@/Components/ui/Input';
 import { Label } from '@/Components/ui/Label';
 import { Select } from '@/Components/ui/Select';
-import { Dialog } from '@/Components/Common/Dialog';
 import { ConfirmDialog } from '@/Components/Common/ConfirmDialog';
+import { DetailDialog } from '@/Components/Common/DetailDialog';
+import { Dialog } from '@/Components/Common/Dialog';
 import { FieldError } from '@/Components/Common/FieldError';
 import { Pagination } from '@/Components/Common/Pagination';
+import { EditAction, RowActions, ToggleAction, ViewAction } from '@/Components/Common/RowActions';
 import { CatalogTable, type CatalogColumn } from '@/Components/Catalog/CatalogTable';
 import { useCan } from '@/Lib/can';
 import type { Paginated } from '@/Types/app';
@@ -39,6 +41,7 @@ const positionColumns: CatalogColumn<Position>[] = [
 export default function PositionsIndex({ positions, areas }: Props) {
   const can = useCan();
   const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState<Position | null>(null);
   const [editing, setEditing] = useState<Position | null>(null);
   const [toggleItem, setToggleItem] = useState<Position | null>(null);
   const form = useForm({ area_id: '', name: '', description: '', active: true });
@@ -82,23 +85,38 @@ export default function PositionsIndex({ positions, areas }: Props) {
             indexRoute={positionsRoute.index}
             rowHeader={(position) => position.name}
             actions={(position) => (
-              <span className="flex gap-2">
-                {can('positions.edit') && (
-                  <Button variant="ghost" onClick={() => openEdit(position)}>
-                    Editar
-                  </Button>
-                )}
+              <RowActions>
+                <ViewAction subject={position.name} onClick={() => setViewing(position)} />
+                {can('positions.edit') && <EditAction subject={position.name} onClick={() => openEdit(position)} />}
                 {can('positions.toggle') && (
-                  <Button variant="ghost" onClick={() => setToggleItem(position)}>
-                    {position.active ? 'Desactivar' : 'Activar'}
-                  </Button>
+                  <ToggleAction
+                    subject={position.name}
+                    active={position.active}
+                    onClick={() => setToggleItem(position)}
+                  />
                 )}
-              </span>
+              </RowActions>
             )}
           />
         </div>
         <Pagination records={positions} indexRoute={positionsRoute.index} />
       </Card>
+
+      <DetailDialog
+        open={viewing !== null}
+        onClose={() => setViewing(null)}
+        title={viewing ? viewing.name : 'Detalle de puesto'}
+        fields={
+          viewing
+            ? [
+                { label: 'Nombre', value: viewing.name },
+                { label: 'Área', value: viewing.area },
+                { label: 'Descripción', value: viewing.description },
+                { label: 'Estado', value: viewing.active ? 'Activo' : 'Inactivo' }
+              ]
+            : []
+        }
+      />
 
       <Dialog open={open} onClose={() => setOpen(false)} title={editing ? 'Editar puesto' : 'Nuevo puesto'}>
         <form onSubmit={submit} className="space-y-4" noValidate>

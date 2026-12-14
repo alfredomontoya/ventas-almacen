@@ -88,7 +88,7 @@ export function TextareaField({
         aria-invalid={!!error}
         aria-describedby={error ? errorId : undefined}
         required={required}
-        className="w-full rounded-md border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-base sm:text-sm"
+        className="w-full rounded-lg border border-[var(--input-border)] bg-[var(--panel-alt)] px-3 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--text-disabled)] transition-[border-color,box-shadow] duration-150 focus-visible:border-[var(--ring)] focus-visible:outline-2 focus-visible:outline-[var(--ring)] sm:text-sm"
         {...rest}
       />
       <FieldError id={errorId} message={error} />
@@ -165,6 +165,7 @@ export function CheckboxField({ field, label, checked, onChange, error }: Checkb
           onChange={(event) => onChange(event.target.checked)}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
+          className="h-4 w-4 rounded border-[var(--input-border)] accent-[var(--primary)]"
         />
         {label}
       </label>
@@ -181,7 +182,11 @@ type FieldGroupProps = {
 
 export function FieldGroup({ legend, children, id }: FieldGroupProps) {
   return (
-    <fieldset id={id} tabIndex={id ? -1 : undefined} className="space-y-3 rounded-md border border-[var(--border)] p-3">
+    <fieldset
+      id={id}
+      tabIndex={id ? -1 : undefined}
+      className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--panel-alt)] p-4"
+    >
       <legend className="px-1 text-sm font-medium">{legend}</legend>
       {children}
     </fieldset>

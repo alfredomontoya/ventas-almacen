@@ -1,4 +1,4 @@
-{
+﻿{
   "$schema": "https://www.schemastore.org/package.json",
   "private": true,
   "type": "module",
@@ -43,7 +43,7 @@
     "@laravel/multiplex": "^0.4.1"
   },
   "dependencies": {
-    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
     "@hookform/resolvers": "^7.0.10",
     "@inertiajs/react": "^3.11.0",
     "@radix-ui/react-slot": "^1.5.0",

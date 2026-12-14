@@ -1,103 +1,88 @@
-import { router, usePage } from '@inertiajs/react';
+﻿import { router, usePage } from '@inertiajs/react';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { applyTheme, getStoredTheme, subscribeToSystemTheme, systemPrefersDark, type Theme } from '@/Lib/theme';
-import profile from '@/routes/profile';
+import preferencesRoutes from '@/routes/settings/preferences';
 import type { PageProps } from '@/Types/app';
 
 const options: { value: Theme; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: 'Claro', icon: Sun },
   { value: 'dark', label: 'Oscuro', icon: Moon },
-  { value: 'system', label: 'Sistema', icon: Monitor }
+  { value: 'system', label: 'Automático', icon: Monitor }
 ];
 
-type Props = {
-  persist?: boolean;
-  compact?: boolean;
-  variant?: 'group' | 'switch';
-};
+type Props = { persist?: boolean; compact?: boolean };
 
-function Switch({ isDark, onToggle }: { isDark: boolean; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={isDark}
-      aria-label="Tema oscuro"
-      title={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-      onClick={onToggle}
-      className="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--panel-alt)] px-1 transition-colors"
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-between px-1.5 text-[var(--muted)]"
-      >
-        <Sun className="h-3.5 w-3.5" />
-        <Moon className="h-3.5 w-3.5" />
-      </span>
-      <span
-        aria-hidden="true"
-        className={`relative grid h-6 w-6 place-items-center rounded-full bg-[var(--primary)] text-[var(--primary-contrast)] transition-transform motion-reduce:transition-none ${
-          isDark ? 'translate-x-[1.375rem]' : 'translate-x-0'
-        }`}
-      >
-        {isDark ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-      </span>
-    </button>
-  );
-}
+export function ThemeToggle({ persist = true, compact = false }: Props) {
+  const { auth, preferences } = usePage<PageProps>().props;
+  const userTheme = auth.user?.theme;
+  const [theme, setTheme] = useState<Theme>(() => userTheme ?? getStoredTheme());
+  const [systemIsDark, setSystemIsDark] = useState(systemPrefersDark);
 
-export function ThemeToggle({ persist = true, compact = false, variant = 'group' }: Props) {
-  const { auth } = usePage<PageProps>().props;
-  const savedTheme = auth.user?.theme;
-  const [theme, setTheme] = useState<Theme>(() => savedTheme ?? getStoredTheme());
-  const [isDarkSystem, setIsDarkSystem] = useState(systemPrefersDark);
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
-  useEffect(() => subscribeToSystemTheme(setIsDarkSystem), []);
+  useEffect(() => {
+    return subscribeToSystemTheme(setSystemIsDark);
+  }, []);
 
-  const isDark = theme === 'system' ? isDarkSystem : theme === 'dark';
-
-  const changeTheme = (next: Theme) => {
-    applyTheme(next);
-    setTheme(next);
-
+  const select = (value: Theme) => {
+    setTheme(value);
+    applyTheme(value);
+    try {
+      localStorage.setItem('theme', value);
+    } catch {
+      // no-op
+    }
     if (persist) {
-      router.put(profile.theme().url, { theme: next }, { preserveScroll: true, preserveState: true });
+      router.put(
+        preferencesRoutes.update().url,
+        { theme: value, table_density: preferences?.table_density ?? 'comfortable' },
+        { preserveScroll: true, preserveState: true }
+      );
     }
   };
 
-  const toggle = () => {
-    const systemTheme: Theme = isDarkSystem ? 'dark' : 'light';
-    const next: Theme = isDark ? 'light' : 'dark';
-
-    // Selecting the scheme the system already uses restores "Sistema".
-    changeTheme(next === systemTheme ? 'system' : next);
-  };
-
-  if (variant === 'switch') {
-    return <Switch isDark={isDark} onToggle={toggle} />;
-  }
+  const resolvedDark = theme === 'dark' || (theme === 'system' && systemIsDark);
 
   return (
-    <div className="flex items-center gap-1" role="group" aria-label="Tema">
-      {options.map(({ value, label, icon: Icon }) => (
-        <button
-          key={value}
-          type="button"
-          className={`rounded-md border px-2 py-1 text-xs ${
-            theme === value
-              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-contrast)]'
-              : 'border-[var(--border)] hover:bg-[var(--hover)]'
-          }`}
-          aria-pressed={theme === value}
-          aria-label={compact ? `Tema ${label}` : undefined}
-          title={compact ? label : undefined}
-          onClick={() => changeTheme(value)}
-        >
-          <Icon className="inline h-4 w-4" aria-hidden="true" />
-          {compact ? null : <span className="ml-1">{label}</span>}
-        </button>
-      ))}
+    <div
+      className="inline-flex items-center gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--panel-alt)] p-1"
+      role="radiogroup"
+      aria-label="Tema de apariencia"
+    >
+      {options.map(({ value, label, icon: Icon }) => {
+        const active = theme === value;
+        return (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            aria-label={label}
+            title={label}
+            onClick={() => select(value)}
+            className={[
+              'inline-flex items-center justify-center rounded-md transition-colors duration-150',
+              compact ? 'h-8 w-8' : 'h-8 gap-1.5 px-2.5 text-xs font-medium',
+              active
+                ? 'bg-[var(--primary)] text-[var(--primary-contrast)] shadow-[var(--shadow-sm)]'
+                : 'text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)]'
+            ].join(' ')}
+          >
+            <Icon className="h-4 w-4" aria-hidden="true" />
+            {!compact && <span className="hidden sm:inline">{label}</span>}
+          </button>
+        );
+      })}
+      <span className="sr-only" aria-live="polite">
+        {theme === 'system'
+          ? `Automático (${resolvedDark ? 'oscuro' : 'claro'})`
+          : theme === 'dark'
+            ? 'Oscuro'
+            : 'Claro'}
+      </span>
     </div>
   );
 }

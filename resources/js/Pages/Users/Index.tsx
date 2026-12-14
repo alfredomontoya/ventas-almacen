@@ -3,9 +3,11 @@ import { useState } from 'react';
 import AppLayout from '@/Components/Layouts/AppLayout';
 import { Card } from '@/Components/ui/Card';
 import { Button } from '@/Components/ui/Button';
-import { Dialog } from '@/Components/Common/Dialog';
 import { ConfirmDialog } from '@/Components/Common/ConfirmDialog';
+import { DetailDialog } from '@/Components/Common/DetailDialog';
+import { Dialog } from '@/Components/Common/Dialog';
 import { Pagination } from '@/Components/Common/Pagination';
+import { EditAction, RowActions, ToggleAction, ViewAction } from '@/Components/Common/RowActions';
 import { CatalogTable, type CatalogColumn } from '@/Components/Catalog/CatalogTable';
 import { useCan } from '@/Lib/can';
 import type { Paginated } from '@/Types/app';
@@ -35,6 +37,7 @@ const userColumns: CatalogColumn<UserRow>[] = [
 export default function UsersIndex({ users, roles, employees }: Props) {
   const can = useCan();
   const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState<UserRow | null>(null);
   const [editing, setEditing] = useState<UserRow | null>(null);
   const [toggleItem, setToggleItem] = useState<UserRow | null>(null);
   const [withEmployee, setWithEmployee] = useState(false);
@@ -97,23 +100,36 @@ export default function UsersIndex({ users, roles, employees }: Props) {
             indexRoute={usersRoute.index}
             rowHeader={(user) => user.name}
             actions={(user) => (
-              <span className="flex gap-2">
-                {can('users.edit') && (
-                  <Button variant="ghost" onClick={() => openEdit(user)}>
-                    Editar
-                  </Button>
-                )}
+              <RowActions>
+                <ViewAction subject={user.name} onClick={() => setViewing(user)} />
+                {can('users.edit') && <EditAction subject={user.name} onClick={() => openEdit(user)} />}
                 {can('users.toggle') && (
-                  <Button variant="ghost" onClick={() => setToggleItem(user)}>
-                    {user.active ? 'Desactivar' : 'Activar'}
-                  </Button>
+                  <ToggleAction subject={user.name} active={user.active} onClick={() => setToggleItem(user)} />
                 )}
-              </span>
+              </RowActions>
             )}
           />
         </div>
         <Pagination records={users} indexRoute={usersRoute.index} />
       </Card>
+
+      <DetailDialog
+        open={viewing !== null}
+        onClose={() => setViewing(null)}
+        title={viewing ? viewing.name : 'Detalle de usuario'}
+        fields={
+          viewing
+            ? [
+                { label: 'Nombre', value: viewing.name },
+                { label: 'Usuario', value: viewing.username },
+                { label: 'Correo', value: viewing.email },
+                { label: 'Rol', value: viewing.role },
+                { label: 'Empleado', value: viewing.employee },
+                { label: 'Estado', value: viewing.active ? 'Activo' : 'Inactivo' }
+              ]
+            : []
+        }
+      />
 
       <Dialog open={open} onClose={() => setOpen(false)} title={editing ? 'Editar usuario' : 'Nuevo usuario'}>
         <UserForm

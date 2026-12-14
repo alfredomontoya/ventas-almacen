@@ -30,6 +30,7 @@ export default function WarehousesIndex({ warehouses: records, filters }: Props)
         canEdit={can('warehouses.edit')}
         canToggle={can('warehouses.toggle')}
         onCreate={dialogs.openCreate}
+        onView={dialogs.openView}
         onEdit={dialogs.openEdit}
         onToggle={dialogs.setToggleItem}
       />
@@ -37,6 +38,14 @@ export default function WarehousesIndex({ warehouses: records, filters }: Props)
         dialogs={dialogs}
         createTitle="Nuevo almacén"
         editTitle="Editar almacén"
+        detailTitle={(record) => record.name}
+        detailFields={(record) => [
+          { label: 'Nombre', value: record.name },
+          { label: 'Código', value: record.code },
+          { label: 'Dirección', value: record.address },
+          { label: 'Predeterminado', value: record.is_default ? 'Sí' : 'No' },
+          { label: 'Estado', value: record.active ? 'Activo' : 'Inactivo' }
+        ]}
         renderForm={(record, close) => <WarehouseForm record={record} onSuccess={close} onCancel={close} />}
       />
     </AppLayout>

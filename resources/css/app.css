@@ -1,44 +1,188 @@
-@import 'tailwindcss';
-@import '@fontsource/barlow-condensed/600.css';
-@import '@fontsource/barlow-condensed/700.css';
-@import '@fontsource/barlow-condensed/800.css';
+﻿@import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
 @source "../views/**/*.blade.php";
 @source "../js/**/*.tsx";
 @source "../js/**/*.ts";
 
 @theme {
-  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Barlow Condensed', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #ffd100;
-  --color-brand-dark: #ffd100;
-  --color-surface: #ffffff;
-  --color-surface-dark: #0a0a0a;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--text);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--text);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-contrast);
+  --color-secondary: var(--panel-alt);
+  --color-muted: var(--panel-alt);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input-border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--danger);
+  --color-success: var(--ok);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-contrast);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 }
 
+/*
+ * Design tokens (Dark SaaS default + Warm Ivory light).
+ * Dark is the reference theme. Light keeps the same identity with warm ivory surfaces.
+ * Semantic tokens are consumed by components; hex values live only here.
+ */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f3f3f0, #0a0a0a);
-  --panel: light-dark(#ffffff, #141414);
-  --panel-alt: light-dark(#e9e9e5, #1d1d1d);
-  --text: light-dark(#0a0a0a, #f5f5f5);
-  --muted: light-dark(#595959, #a3a3a3);
-  --border: light-dark(#d4d4ce, #2c2c2c);
-  --primary: light-dark(#0a0a0a, #ffd100);
-  --primary-contrast: light-dark(#ffffff, #0a0a0a);
-  --accent: #ffd100;
-  --accent-contrast: #0a0a0a;
-  --danger: light-dark(#c8102e, #ff6b6b);
-  --danger-contrast: light-dark(#ffffff, #2a0000);
-  --ok: light-dark(#1a7f37, #4ade80);
-  --hover: light-dark(#ecece8, #202020);
-  --focus: light-dark(#0a0a0a, #ffd100);
+
+  /* Light (Warm Ivory) */
+  --bg: #f3f0e8;
+  --panel: #faf8f2;
+  --panel-alt: #edeae1;
+  --sidebar: #e9e5da;
+  --surface-elevated: #ffffff;
+  --text: #292b2d;
+  --muted: #77766f;
+  --text-disabled: #a09d94;
+  --border: #d8d1c3;
+  --input-border: #d8d1c3;
+
+  --primary: #d6ad35;
+  --primary-hover: #c39a27;
+  --primary-contrast: #292b2d;
+  --accent: #d6ad35;
+  --accent-hover: #c39a27;
+  --accent-contrast: #292b2d;
+  --ring: #d6ad35;
+  --focus: #d6ad35;
+
+  --danger: #ce4d4d;
+  --danger-contrast: #ffffff;
+  --ok: #258653;
+  --ok-contrast: #ffffff;
+  --warning: #a87518;
+  --warning-contrast: #ffffff;
+  --info: #3979b5;
+  --info-contrast: #ffffff;
+
+  --hover: #edeae1;
+  --shadow-sm: 0 1px 2px rgba(41, 43, 45, 0.05);
+  --shadow: 0 8px 24px rgba(41, 43, 45, 0.08);
+  --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #222427;
+    --panel: #303236;
+    --panel-alt: #35373b;
+    --sidebar: #292b2f;
+    --surface-elevated: #35373b;
+    --text: #ffffff;
+    --muted: #a5a7aa;
+    --text-disabled: #707378;
+    --border: #3c3e42;
+    --input-border: #3c3e42;
+
+    --primary: #f6ce46;
+    --primary-hover: #e8bd35;
+    --primary-contrast: #222427;
+    --accent: #f6ce46;
+    --accent-hover: #e8bd35;
+    --accent-contrast: #222427;
+    --ring: #f6ce46;
+    --focus: #f6ce46;
+
+    --danger: #ef6464;
+    --danger-contrast: #222427;
+    --ok: #35b779;
+    --ok-contrast: #222427;
+    --warning: #e9a23b;
+    --warning-contrast: #222427;
+    --info: #579bdb;
+    --info-contrast: #222427;
+
+    --hover: #35373b;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+}
+
+/* Manual theme override (respects existing light/dark/system selector). */
 :root:has(head meta[name='color-scheme'][content='light']) {
   color-scheme: light;
+  --bg: #f3f0e8;
+  --panel: #faf8f2;
+  --panel-alt: #edeae1;
+  --sidebar: #e9e5da;
+  --surface-elevated: #ffffff;
+  --text: #292b2d;
+  --muted: #77766f;
+  --text-disabled: #a09d94;
+  --border: #d8d1c3;
+  --input-border: #d8d1c3;
+  --primary: #d6ad35;
+  --primary-hover: #c39a27;
+  --primary-contrast: #292b2d;
+  --accent: #d6ad35;
+  --accent-hover: #c39a27;
+  --accent-contrast: #292b2d;
+  --ring: #d6ad35;
+  --focus: #d6ad35;
+  --danger: #ce4d4d;
+  --danger-contrast: #ffffff;
+  --ok: #258653;
+  --ok-contrast: #ffffff;
+  --warning: #a87518;
+  --warning-contrast: #ffffff;
+  --info: #3979b5;
+  --info-contrast: #ffffff;
+  --hover: #edeae1;
+  --shadow-sm: 0 1px 2px rgba(41, 43, 45, 0.05);
+  --shadow: 0 8px 24px rgba(41, 43, 45, 0.08);
 }
 :root:has(head meta[name='color-scheme'][content='dark']) {
   color-scheme: dark;
+  --bg: #222427;
+  --panel: #303236;
+  --panel-alt: #35373b;
+  --sidebar: #292b2f;
+  --surface-elevated: #35373b;
+  --text: #ffffff;
+  --muted: #a5a7aa;
+  --text-disabled: #707378;
+  --border: #3c3e42;
+  --input-border: #3c3e42;
+  --primary: #f6ce46;
+  --primary-hover: #e8bd35;
+  --primary-contrast: #222427;
+  --accent: #f6ce46;
+  --accent-hover: #e8bd35;
+  --accent-contrast: #222427;
+  --ring: #f6ce46;
+  --focus: #f6ce46;
+  --danger: #ef6464;
+  --danger-contrast: #222427;
+  --ok: #35b779;
+  --ok-contrast: #222427;
+  --warning: #e9a23b;
+  --warning-contrast: #222427;
+  --info: #579bdb;
+  --info-contrast: #222427;
+  --hover: #35373b;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
 body {
@@ -46,31 +190,38 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
 }
 
-/*
- * Keep element defaults in the base layer so Tailwind utilities can override
- * them. Unlayered rules beat every @layer, which made link text ignore
- * text-[var(--primary-contrast)] and turn yellow-on-yellow in dark mode.
- */
 @layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
   a {
-    color: var(--primary);
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   }
   button,
   input,
   select,
   textarea {
     font: inherit;
+    color: inherit;
+  }
+  ::placeholder {
+    color: var(--text-disabled);
+    opacity: 1;
   }
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
-/* Keep touch targets usable without changing the desktop density. */
 @media (pointer: coarse) {
   :where(
     button,
@@ -86,29 +237,31 @@ body {
   }
 }
 
-/* Barlow Condensed has a distinct x-height; keep fallback sizing stable. */
 .font-display {
   font-family: var(--font-display);
-  font-size-adjust: 0.52;
   letter-spacing: -0.01em;
 }
 .display-title {
   font-family: var(--font-display);
-  font-size-adjust: 0.52;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 0.95;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   text-wrap: balance;
 }
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
 
-/* Public hero uses a CSS tread-band pattern as a no-image fallback. */
+/* Public hero: dark overlay works in both themes. */
 .public-hero {
-  background-color: #0a0a0a;
+  background-color: #222427;
   background-image:
-    repeating-linear-gradient(115deg, rgba(255, 209, 0, 0.14) 0 12px, transparent 12px 34px),
-    radial-gradient(circle at 30% 20%, rgba(255, 209, 0, 0.18), transparent 55%);
-  color: #f5f5f5;
+    linear-gradient(135deg, rgba(34, 36, 39, 0.96), rgba(41, 43, 47, 0.9)),
+    repeating-linear-gradient(115deg, rgba(246, 206, 70, 0.1) 0 12px, transparent 12px 34px);
+  color: #ffffff;
 }
 .public-hero-cover {
   background-position: center;
@@ -116,12 +269,6 @@ body {
 }
 .tread-band {
   background-image: repeating-linear-gradient(45deg, var(--accent) 0 10px, transparent 10px 22px);
-}
-.text-balance {
-  text-wrap: balance;
-}
-.text-pretty {
-  text-wrap: pretty;
 }
 
 dialog:modal {
@@ -132,7 +279,6 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-/* Account menu popover: positioned from JS so it stays tethered without anchor positioning. */
 .app-menu {
   position: fixed;
   inset: auto;
@@ -146,7 +292,7 @@ dialog::backdrop {
   border-radius: 0.75rem;
   background: var(--panel);
   color: var(--text);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow);
 }
 @supports selector(:popover-open) {
   .app-menu {
@@ -193,6 +339,9 @@ dialog::backdrop {
   opacity: 1;
   transform: none;
 }
+.app-dialog::backdrop {
+  background: rgba(34, 36, 39, 0.55);
+}
 @starting-style {
   .app-dialog[open] {
     opacity: 0;
@@ -233,7 +382,7 @@ textarea:user-invalid {
   scroll-snap-align: start;
   height: 100svh;
   overflow-y: auto;
-  background: var(--panel);
+  background: var(--sidebar);
   border-right: 1px solid var(--border);
 }
 
@@ -251,7 +400,7 @@ dialog.app-drawer {
   overflow: visible;
 }
 dialog.app-drawer::backdrop {
-  background: #000;
+  background: #222427;
   opacity: calc(var(--drawer-backdrop) / 2);
 }
 @supports (animation-timeline: scroll()) {
@@ -291,18 +440,24 @@ dialog.app-drawer::backdrop {
   background: var(--panel);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   padding: 0.75rem 1rem;
   min-width: 16rem;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow);
 }
 .toast[data-type='success'] {
   border-color: var(--ok);
 }
 .toast[data-type='error'] {
   border-color: var(--danger);
+}
+.toast[data-type='warning'] {
+  border-color: var(--warning);
+}
+.toast[data-type='info'] {
+  border-color: var(--info);
 }
 
 .catalog-table-wrapper {
@@ -331,16 +486,26 @@ dialog.app-drawer::backdrop {
 }
 .catalog-table th,
 .catalog-table td {
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   border-block-end: 1px solid var(--border);
   text-align: start;
   vertical-align: middle;
+}
+.catalog-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-transform: uppercase;
 }
 .catalog-table td {
   max-inline-size: 18rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.catalog-table tbody tr:hover {
+  background: color-mix(in srgb, var(--hover) 70%, transparent);
 }
 .catalog-table td.catalog-actions-cell {
   max-inline-size: none;
@@ -369,13 +534,17 @@ dialog.app-drawer::backdrop {
   .catalog-table tr {
     margin-block-end: 1rem;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
   }
   .catalog-table tbody th {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
     border-block-end: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--text);
+    text-transform: none;
   }
   .catalog-table td {
     max-inline-size: none;
@@ -387,6 +556,7 @@ dialog.app-drawer::backdrop {
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--muted);
+    margin-bottom: 0.125rem;
   }
   .catalog-table td:nth-child(2)::before {
     content: var(--label-2, '');

@@ -8,14 +8,14 @@ function ServiceCard({ service, index }: { service: PublicService; index: number
   const Icon = icons[index % icons.length];
 
   return (
-    <li className="flex flex-col gap-3 rounded-sm border border-[var(--border)] bg-[var(--panel)] p-5">
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-[var(--accent)] text-[var(--accent-contrast)]">
+    <li className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5 shadow-[var(--shadow-sm)] transition-shadow duration-150 hover:shadow-[var(--shadow)]">
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent)]/12 text-[var(--accent)]">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <h3 className="text-lg font-semibold">{service.name}</h3>
       {service.description ? <p className="text-sm text-[var(--muted)]">{service.description}</p> : null}
       <div className="mt-auto flex flex-wrap items-baseline justify-between gap-2 pt-2">
-        <span className="font-display text-2xl font-extrabold">{money(service.price)}</span>
+        <span className="font-display text-xl font-bold text-[var(--primary)]">{money(service.price)}</span>
         {service.duration_minutes ? (
           <span className="text-xs font-medium text-[var(--muted)]">{service.duration_minutes} min</span>
         ) : null}
@@ -33,7 +33,7 @@ export function ServiceShowcase({ services }: { services: PublicService[] }) {
           <h2 className="display-title text-4xl sm:text-5xl">Servicios</h2>
         </div>
         {services.length === 0 ? (
-          <p className="rounded-sm border border-dashed border-[var(--border)] p-8 text-center text-[var(--muted)]">
+          <p className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center text-[var(--muted)]">
             Estamos preparando nuestros servicios. Contáctanos para más información.
           </p>
         ) : (

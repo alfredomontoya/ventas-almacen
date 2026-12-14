@@ -19,7 +19,7 @@ export function RowActions({ children }: { children: ReactNode }) {
 
 export function RowAction({ label, icon: Icon, subject, href, onClick, tone = 'default' }: RowActionProps) {
   const className = clsx(
-    'inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-md border border-[var(--border)] bg-transparent px-2 text-xs font-medium text-[var(--text)] transition-colors hover:bg-[var(--hover)]',
+    'inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--panel-alt)] px-2 text-xs font-medium text-[var(--text)] transition-colors duration-150 hover:bg-[var(--hover)]',
     tone === 'danger' && 'text-[var(--danger)] hover:border-[var(--danger)]'
   );
   const content = (
@@ -45,7 +45,15 @@ export function RowAction({ label, icon: Icon, subject, href, onClick, tone = 'd
   );
 }
 
-export function ViewAction({ subject, href, onClick }: { subject: string; href?: RouteDefinition<'get'>; onClick?: () => void }) {
+export function ViewAction({
+  subject,
+  href,
+  onClick
+}: {
+  subject: string;
+  href?: RouteDefinition<'get'>;
+  onClick?: () => void;
+}) {
   return <RowAction label="Ver" icon={Eye} subject={subject} href={href} onClick={onClick} />;
 }
 

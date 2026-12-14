@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+﻿import { Link, usePage } from '@inertiajs/react';
 import { useEffect, type ReactNode } from 'react';
 import { ThemeToggle } from '@/Components/Common/ThemeToggle';
 import { applyTheme } from '@/Lib/theme';
@@ -66,7 +66,7 @@ export default function PublicLayout({ companyName, logoUrl, children }: Props) 
             <Brand companyName={companyName} logoUrl={logoUrl} />
             <div className="flex items-center gap-2">
               <SectionLinks className="hidden items-center gap-1 lg:flex" />
-              <ThemeToggle persist={false} variant="switch" />
+              <ThemeToggle persist={false} compact />
               <Link
                 href={login()}
                 className="rounded-md bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-[var(--primary-contrast)] transition-opacity hover:opacity-90"
@@ -85,7 +85,7 @@ export default function PublicLayout({ companyName, logoUrl, children }: Props) 
       <footer className="border-t border-[var(--border)] bg-[var(--panel)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {companyName}. Todos los derechos reservados.
+            Â© {new Date().getFullYear()} {companyName}. Todos los derechos reservados.
           </p>
           <a href="#inicio" className="font-medium text-[var(--text)] hover:underline">
             Volver arriba

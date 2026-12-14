@@ -5,10 +5,12 @@ import { Card } from '@/Components/ui/Card';
 import { Button } from '@/Components/ui/Button';
 import { Input } from '@/Components/ui/Input';
 import { Label } from '@/Components/ui/Label';
-import { Dialog } from '@/Components/Common/Dialog';
 import { ConfirmDialog } from '@/Components/Common/ConfirmDialog';
+import { DetailDialog } from '@/Components/Common/DetailDialog';
+import { Dialog } from '@/Components/Common/Dialog';
 import { FieldError } from '@/Components/Common/FieldError';
 import { Pagination } from '@/Components/Common/Pagination';
+import { EditAction, RowActions, ToggleAction, ViewAction } from '@/Components/Common/RowActions';
 import { CatalogTable, type CatalogColumn } from '@/Components/Catalog/CatalogTable';
 import { useCan } from '@/Lib/can';
 import type { Paginated } from '@/Types/app';
@@ -30,6 +32,7 @@ const areaColumns: CatalogColumn<Area>[] = [
 export default function AreasIndex({ areas }: Props) {
   const can = useCan();
   const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState<Area | null>(null);
   const [editing, setEditing] = useState<Area | null>(null);
   const [toggleItem, setToggleItem] = useState<Area | null>(null);
   const form = useForm({ name: '', description: '', active: true });
@@ -73,23 +76,33 @@ export default function AreasIndex({ areas }: Props) {
             indexRoute={areasRoute.index}
             rowHeader={(area) => area.name}
             actions={(area) => (
-              <span className="flex gap-2">
-                {can('areas.edit') && (
-                  <Button variant="ghost" onClick={() => openEdit(area)}>
-                    Editar
-                  </Button>
-                )}
+              <RowActions>
+                <ViewAction subject={area.name} onClick={() => setViewing(area)} />
+                {can('areas.edit') && <EditAction subject={area.name} onClick={() => openEdit(area)} />}
                 {can('areas.toggle') && (
-                  <Button variant="ghost" onClick={() => setToggleItem(area)}>
-                    {area.active ? 'Desactivar' : 'Activar'}
-                  </Button>
+                  <ToggleAction subject={area.name} active={area.active} onClick={() => setToggleItem(area)} />
                 )}
-              </span>
+              </RowActions>
             )}
           />
         </div>
         <Pagination records={areas} indexRoute={areasRoute.index} />
       </Card>
+
+      <DetailDialog
+        open={viewing !== null}
+        onClose={() => setViewing(null)}
+        title={viewing ? viewing.name : 'Detalle de área'}
+        fields={
+          viewing
+            ? [
+                { label: 'Nombre', value: viewing.name },
+                { label: 'Descripción', value: viewing.description },
+                { label: 'Estado', value: viewing.active ? 'Activa' : 'Inactiva' }
+              ]
+            : []
+        }
+      />
 
       <Dialog open={open} onClose={() => setOpen(false)} title={editing ? 'Editar área' : 'Nueva área'}>
         <form onSubmit={submit} className="space-y-4" noValidate>

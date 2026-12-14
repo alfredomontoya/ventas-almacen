@@ -4,7 +4,7 @@ import type { PublicProduct } from './types';
 
 function ProductCard({ product }: { product: PublicProduct }) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--panel)]">
+    <li className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-[var(--shadow-sm)] transition-shadow duration-150 hover:shadow-[var(--shadow)]">
       <div className="relative flex aspect-[4/3] items-center justify-center bg-[var(--panel-alt)]">
         {product.image_url ? (
           <img
@@ -29,7 +29,7 @@ function ProductCard({ product }: { product: PublicProduct }) {
         </p>
         <h3 className="text-base font-semibold leading-tight">{product.name}</h3>
         {product.measure ? <p className="text-sm text-[var(--muted)]">Medida {product.measure}</p> : null}
-        <p className="font-display mt-auto pt-3 text-3xl font-extrabold">{money(product.sale_price)}</p>
+        <p className="font-display mt-auto pt-3 text-2xl font-bold text-[var(--primary)]">{money(product.sale_price)}</p>
       </div>
     </li>
   );
@@ -48,7 +48,7 @@ export function ProductShowcase({ products }: { products: PublicProduct[] }) {
         </p>
       </div>
       {products.length === 0 ? (
-        <p className="rounded-sm border border-dashed border-[var(--border)] p-8 text-center text-[var(--muted)]">
+        <p className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center text-[var(--muted)]">
           Aún no hay productos publicados. Visítanos pronto.
         </p>
       ) : (

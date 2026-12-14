@@ -8,7 +8,7 @@ import type { PageProps } from '@/Types/app';
 import { UserMenuSummary } from './UserMenuSummary';
 
 const itemClass =
-  'flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-[var(--text)] hover:bg-[var(--hover)]';
+  'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[var(--text)] hover:bg-[var(--hover)]';
 
 export function UserMenu() {
   const { auth } = usePage<PageProps>().props;

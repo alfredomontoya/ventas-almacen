@@ -64,13 +64,13 @@ export function ContactSection({ company }: { company: PublicCompany }) {
               href={whatsappUrl(company.phone)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-md bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary-contrast)] hover:opacity-90"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary-contrast)] transition-colors hover:bg-[var(--primary-hover)]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" /> Escribir por WhatsApp
             </a>
           ) : null}
         </div>
-        <div className="rounded-sm border border-[var(--border)] bg-[var(--panel-alt)] p-6">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--panel-alt)] p-6 shadow-[var(--shadow-sm)]">
           <h3 className="font-display mb-3 text-2xl font-bold uppercase">Atención</h3>
           <p className="text-sm text-[var(--muted)]">
             Escríbenos o visítanos para conocer disponibilidad, promociones y tiempos de instalación. Nuestro equipo te

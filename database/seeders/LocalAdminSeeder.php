@@ -15,12 +15,14 @@ class LocalAdminSeeder extends Seeder
             [
                 'name' => 'Administrador',
                 'username' => 'admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('admin'),
                 'active' => true,
                 'theme' => 'system',
             ],
         );
 
         $user->syncRoles(['Superadministrador']);
+
+
     }
 }

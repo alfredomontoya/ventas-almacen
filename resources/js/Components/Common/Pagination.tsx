@@ -60,7 +60,7 @@ export function Pagination({ records, indexRoute }: Props) {
     );
   };
   const controlClass =
-    'inline-flex min-h-9 items-center justify-center gap-1 rounded-md border border-[var(--border)] px-2 text-sm';
+    'inline-flex min-h-9 items-center justify-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--panel-alt)] px-2 text-sm font-medium transition-colors duration-150';
 
   return (
     <nav
@@ -129,7 +129,7 @@ export function Pagination({ records, indexRoute }: Props) {
             id={selectId}
             value={records.per_page}
             onChange={(event) => changePerPage(Number(event.target.value))}
-            className="min-h-9 rounded-md border border-[var(--border)] bg-[var(--panel)] px-2"
+            className="min-h-9 rounded-lg border border-[var(--input-border)] bg-[var(--panel-alt)] px-2 text-sm"
           >
             {options.map((option) => (
               <option key={option} value={option}>

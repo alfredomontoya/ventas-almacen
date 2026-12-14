@@ -5,6 +5,7 @@ import { CatalogFilters } from '@/Components/Catalog/CatalogFilters';
 import { CatalogTable, type CatalogColumn } from '@/Components/Catalog/CatalogTable';
 import type { CrudRoutes, Filters } from '@/Components/Catalog/types';
 import { Pagination } from '@/Components/Common/Pagination';
+import { EditAction, RowActions, ToggleAction, ViewAction } from '@/Components/Common/RowActions';
 import { Button } from '@/Components/ui/Button';
 import { Card } from '@/Components/ui/Card';
 import type { Paginated } from '@/Types/app';
@@ -17,6 +18,7 @@ type Props = {
   canEdit: boolean;
   canToggle: boolean;
   onCreate: () => void;
+  onView: (record: CustomerRecord) => void;
   onEdit: (record: CustomerRecord) => void;
   onToggle: (record: CustomerRecord) => void;
 };
@@ -62,18 +64,13 @@ function RowHeader({ record }: { record: CustomerRecord }) {
 
 function Actions({ record, props }: { record: CustomerRecord; props: Props }) {
   return (
-    <span className="flex gap-2">
-      {props.canEdit && (
-        <Button variant="ghost" onClick={() => props.onEdit(record)}>
-          Editar
-        </Button>
-      )}
+    <RowActions>
+      <ViewAction subject={record.name} onClick={() => props.onView(record)} />
+      {props.canEdit && <EditAction subject={record.name} onClick={() => props.onEdit(record)} />}
       {props.canToggle && (
-        <Button variant="ghost" onClick={() => props.onToggle(record)}>
-          {record.active ? 'Desactivar' : 'Activar'}
-        </Button>
+        <ToggleAction subject={record.name} active={record.active} onClick={() => props.onToggle(record)} />
       )}
-    </span>
+    </RowActions>
   );
 }
 
