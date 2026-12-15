@@ -56,7 +56,7 @@ import vehicleTypes from '@/routes/vehicle-types';
 import warehouses from '@/routes/warehouses';
 
 type RouteLink = (options?: RouteQueryOptions) => RouteDefinition<'get'>;
-type NavCandidate = { perm?: string; route: RouteLink };
+type NavCandidate = { perm?: string; route: RouteLink; primary?: boolean };
 type NavItem = { route?: RouteLink; candidates?: NavCandidate[]; label: string; icon: LucideIcon; perm?: string };
 type NavGroup = { label: string; items: NavItem[] };
 
@@ -102,8 +102,14 @@ const groups: NavGroup[] = [
       { route: suppliers.index, label: 'Proveedores', icon: Truck, perm: 'suppliers.view' },
       { route: warehouses.index, label: 'Almacenes', icon: Warehouse, perm: 'warehouses.view' },
       { route: purchases.index, label: 'Compras', icon: ShoppingCart, perm: 'purchases.view' },
-      { route: sales.pos, label: 'Nueva venta', icon: ShoppingBag, perm: 'sales.create' },
-      { route: sales.index, label: 'Ventas', icon: ShoppingBag, perm: 'sales.view' },
+      {
+        label: 'Ventas',
+        icon: ShoppingBag,
+        candidates: [
+          { perm: 'sales.create', route: sales.pos, primary: true },
+          { perm: 'sales.view', route: sales.index }
+        ]
+      },
       { route: credits.index, label: 'Créditos', icon: CreditCard, perm: 'credits.view' },
       { route: credits.report, label: 'Reporte créditos', icon: FileBarChart, perm: 'credits.report' },
       { route: inventory.index, label: 'Inventario', icon: Archive, perm: 'inventory.view' },
@@ -139,7 +145,9 @@ export function SidebarContent({
         const candidates = item.candidates ?? (item.route ? [{ perm: item.perm, route: item.route }] : []);
         const allowed = candidates.filter((candidate) => !candidate.perm || can(candidate.perm));
         if (allowed.length === 0) return [];
-        return [{ item, target: allowed[0].route, activeUrls: allowed.map((c) => c.route().url) }];
+        const primary = allowed.find((candidate) => candidate.primary) ?? allowed[0];
+
+        return [{ item, target: primary.route, activeUrls: allowed.map((candidate) => candidate.route().url) }];
       });
       return { ...group, items };
     })

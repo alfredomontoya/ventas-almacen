@@ -1,4 +1,4 @@
-import type { Option } from '@/Components/Catalog/types';
+﻿import type { Option } from '@/Components/Catalog/types';
 import { TextField, type ProductForm } from './ProductFields';
 
 export function TireFields({ form }: { form: ProductForm }) {
@@ -72,20 +72,72 @@ export function VehicleTypeField({ form, options }: { form: ProductForm; options
   };
 
   return (
-    <fieldset className="rounded-md border border-[var(--border)] p-3">
-      <legend className="px-1 text-sm font-medium">Tipos de vehículo</legend>
-      <div className="grid gap-2 sm:grid-cols-3">
-        {options.map((option) => (
-          <label key={option.id} className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={form.data.vehicle_types.includes(option.id)}
-              onChange={(event) => toggle(option.id, event.target.checked)}
-            />
-            {option.name}
-          </label>
-        ))}
+    <fieldset id="field-vehicle_types" tabIndex={-1} className="rounded-xl border border-[var(--border)] p-4">
+      <legend className="px-1 text-sm font-medium">Compatibilidad por tipo de vehículo</legend>
+      <p className="mb-3 text-xs text-[var(--muted)]">Selecciona todos los que apliquen.</p>
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {options.map((option) => {
+          const checked = form.data.vehicle_types.includes(option.id);
+          return (
+            <label
+              key={option.id}
+              className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-sm transition-colors ${
+                checked
+                  ? 'border-[var(--primary)] bg-[var(--primary)]/10'
+                  : 'border-[var(--border)] bg-[var(--panel-alt)] hover:bg-[var(--hover)]'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={checked}
+                onChange={(event) => toggle(option.id, event.target.checked)}
+                className="h-4 w-4"
+              />
+              <span>{option.name}</span>
+            </label>
+          );
+        })}
       </div>
+      {form.errors.vehicle_types && <p className="mt-2 text-sm text-[var(--danger)]">{form.errors.vehicle_types}</p>}
     </fieldset>
+  );
+}
+
+export function PriceFields({ form }: { form: ProductForm }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-3">
+      <TextField
+        id="field-purchase_price"
+        label="Precio de compra (Bs)"
+        type="number"
+        step="0.01"
+        min="0"
+        value={form.data.purchase_price}
+        error={form.errors.purchase_price}
+        required
+        onChange={(value) => form.setData('purchase_price', value)}
+      />
+      <TextField
+        id="field-sale_price"
+        label="Precio de venta (Bs)"
+        type="number"
+        step="0.01"
+        min="0"
+        value={form.data.sale_price}
+        error={form.errors.sale_price}
+        required
+        onChange={(value) => form.setData('sale_price', value)}
+      />
+      <TextField
+        id="field-minimum_stock"
+        label="Stock mínimo"
+        type="number"
+        min="0"
+        value={form.data.minimum_stock}
+        error={form.errors.minimum_stock}
+        required
+        onChange={(value) => form.setData('minimum_stock', value)}
+      />
+    </div>
   );
 }

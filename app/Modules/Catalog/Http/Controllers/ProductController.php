@@ -48,20 +48,51 @@ class ProductController extends CatalogController
         ));
     }
 
+    public function create(): Response
+    {
+        $this->authorize('create', Product::class);
+
+        return Inertia::render('Catalog/Products/Create', $this->options());
+    }
+
+    public function show(Product $product): Response
+    {
+        $this->authorize('view', $product);
+        $product->loadMissing(['category', 'subcategory', 'brand', 'images', 'vehicleTypes']);
+
+        return Inertia::render('Catalog/Products/Show', [
+            'product' => $this->serialize($product),
+        ]);
+    }
+
+    public function edit(Product $product): Response
+    {
+        $this->authorize('update', $product);
+        $product->loadMissing(['category', 'subcategory', 'brand', 'images', 'vehicleTypes']);
+
+        return Inertia::render('Catalog/Products/Edit', [
+            'product' => $this->serialize($product),
+            ...$this->options(),
+        ]);
+    }
+
     public function store(ProductRequest $request, CatalogRecordService $records, ProductImageService $productImages): RedirectResponse
     {
         $data = $request->validated();
         $vehicleTypeIds = $data['vehicle_types'] ?? [];
         $files = $this->uploadedImages($request);
-        unset($data['vehicle_types'], $data['images'], $data['image_entries']);
+        $primaryIndex = $this->primaryImageIndex($request);
+        unset($data['vehicle_types'], $data['images'], $data['image_entries'], $data['primary_image_index']);
 
-        DB::transaction(function () use ($data, $files, $productImages, $records, $request, $vehicleTypeIds): void {
+        $product = null;
+
+        DB::transaction(function () use ($data, $files, $primaryIndex, $productImages, $records, $request, $vehicleTypeIds, &$product): void {
             $product = $records->create(Product::class, $data, $this->module(), $request);
             $product->vehicleTypes()->sync($vehicleTypeIds);
-            $productImages->add($product, $files);
+            $productImages->add($product, $files, $primaryIndex);
         });
 
-        return back()->with('success', 'Producto creado.');
+        return $this->showRedirect($product, $request, 'Producto creado.');
     }
 
     public function update(ProductRequest $request, Product $product, CatalogRecordService $records, ProductImageService $productImages): RedirectResponse
@@ -70,16 +101,17 @@ class ProductController extends CatalogController
         $vehicleTypeIds = $data['vehicle_types'] ?? [];
         $entries = $productImages->normalizeEntries($data['image_entries'] ?? []);
         $files = $this->uploadedImages($request);
-        unset($data['vehicle_types'], $data['images'], $data['image_entries']);
+        $primaryIndex = $this->primaryImageIndex($request);
+        unset($data['vehicle_types'], $data['images'], $data['image_entries'], $data['primary_image_index']);
 
-        DB::transaction(function () use ($data, $entries, $files, $product, $productImages, $records, $request, $vehicleTypeIds): void {
+        DB::transaction(function () use ($data, $entries, $files, $primaryIndex, $product, $productImages, $records, $request, $vehicleTypeIds): void {
             $records->update($product, $data, $this->module(), $request, array_keys($data));
             $product->vehicleTypes()->sync($vehicleTypeIds);
             $productImages->update($product, $entries);
-            $productImages->add($product, $files);
+            $productImages->add($product, $files, $primaryIndex);
         });
 
-        return back()->with('success', 'Producto actualizado.');
+        return $this->showRedirect($product, $request, 'Producto actualizado.');
     }
 
     public function deleteImage(Request $request, ProductImage $productImage, ProductImageService $productImages): RedirectResponse
@@ -134,6 +166,7 @@ class ProductController extends CatalogController
             'category_id' => $record->category_id,
             'category_name' => $record->category->name,
             'subcategory_id' => $record->subcategory_id,
+            'subcategory_name' => $record->subcategory?->name,
             'brand_id' => $record->brand_id,
             'brand_name' => $record->brand?->name,
             'model' => $record->model,
@@ -186,6 +219,28 @@ class ProductController extends CatalogController
             'brands' => $this->optionList(Brand::query()->where('active', true)->orderBy('name')->get()),
             'vehicleTypes' => $this->optionList(VehicleType::query()->where('active', true)->orderBy('name')->get()),
         ];
+    }
+
+    private function primaryImageIndex(Request $request): ?int
+    {
+        $value = $request->input('primary_image_index');
+
+        return $value === null || $value === '' ? null : (int) $value;
+    }
+
+    private function showRedirect(Product $product, Request $request, string $message): RedirectResponse
+    {
+        $query = [];
+
+        foreach (['q', 'active', 'category_id', 'page', 'per_page', 'sort', 'direction'] as $key) {
+            $value = $request->query($key);
+
+            if (is_scalar($value) && $value !== '') {
+                $query[$key] = $value;
+            }
+        }
+
+        return to_route('products.show', ['product' => $product, ...$query])->with('success', $message);
     }
 
     /**

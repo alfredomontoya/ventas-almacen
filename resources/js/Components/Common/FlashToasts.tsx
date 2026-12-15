@@ -69,7 +69,7 @@ export function FlashToasts() {
                 type="button"
                 aria-label="Cerrar notificación"
                 onClick={() => dismiss(toast.key)}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)]"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

@@ -11,7 +11,7 @@ type Props = {
   onChange: (file?: File) => void;
 };
 
-const previewClass = 'mt-2 h-24 w-24 rounded-md border border-[var(--border)] object-cover';
+const previewClass = 'mt-2 h-24 w-24 rounded-lg border border-[var(--border)] object-cover bg-[var(--panel-alt)]';
 
 export function ImageField({ id, label, existingUrl, file, error, onChange }: Props) {
   return (

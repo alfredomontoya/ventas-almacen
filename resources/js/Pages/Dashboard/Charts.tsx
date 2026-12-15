@@ -17,14 +17,14 @@ import {
 import type { ChartItem, DailyPoint, MonthlyPoint } from './types';
 
 const COLORS = [
-  'var(--accent)',
   'var(--primary)',
+  'var(--info)',
+  'var(--ok)',
+  'var(--warning)',
   'var(--danger)',
-  '#737373',
-  '#a3a3a3',
-  '#e5b800',
-  '#525252',
-  '#d4d4d4'
+  'var(--muted)',
+  'var(--text)',
+  'var(--border)'
 ];
 
 function money(value: number): string {
@@ -161,7 +161,7 @@ export function MonthlyComparisonChart({ data }: { data: MonthlyPoint[] }) {
           <YAxis tick={{ fontSize: 12, fill: tickColor }} tickFormatter={(value) => money(Number(value))} />
           <Tooltip formatter={(value) => money(Number(value))} />
           <Legend />
-          <Bar dataKey="income" name="Ingresos" fill="#22c55e" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="income" name="Ingresos" fill="var(--ok)" radius={[4, 4, 0, 0]} />
           <Bar dataKey="expenses" name="Egresos" fill="var(--danger)" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>

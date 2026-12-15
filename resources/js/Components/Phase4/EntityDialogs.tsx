@@ -41,9 +41,8 @@ export function EntityDialogs<T extends Entity>({
         onClose={() => dialogs.setToggleItem(null)}
         onConfirm={dialogs.confirmToggle}
         title="Cambiar estado"
-        message={`Â¿Cambiar el estado de "${dialogs.toggleItem?.name ?? ''}"?`}
+        message={`¿Cambiar el estado de "${dialogs.toggleItem?.name ?? ''}"?`}
       />
     </>
   );
 }
-

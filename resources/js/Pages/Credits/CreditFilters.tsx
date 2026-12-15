@@ -1,4 +1,4 @@
-import { router, useForm } from '@inertiajs/react';
+﻿import { router, useForm } from '@inertiajs/react';
 import { FilterForm } from '@/Components/Phase4/FilterForm';
 import { SelectField, TextField } from '@/Components/Phase4/FormFields';
 import credits from '@/routes/credits';
@@ -48,7 +48,7 @@ export function CreditFilters({ filters }: { filters: Filters }) {
       />
       <button
         type="submit"
-        className="rounded-md bg-[var(--primary)] px-3 py-2 text-sm font-medium text-[var(--primary-contrast)]"
+        className="rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-medium text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)]"
       >
         Filtrar
       </button>

@@ -1,4 +1,4 @@
-import { Button } from '@/Components/ui/Button';
+﻿import { Button } from '@/Components/ui/Button';
 import { Input } from '@/Components/ui/Input';
 import { Label } from '@/Components/ui/Label';
 import { Select } from '@/Components/ui/Select';
@@ -36,7 +36,7 @@ export function ComboItemEditor({ items, products, price, errors, onChange }: Pr
   };
 
   return (
-    <fieldset className="space-y-3 rounded-md border border-[var(--border)] p-3">
+    <fieldset className="space-y-3 rounded-lg border border-[var(--border)] p-3">
       <legend className="px-1 text-sm font-medium">Productos del combo</legend>
       <Button type="button" variant="ghost" onClick={addItem} disabled={!available}>
         Agregar producto

@@ -194,6 +194,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition:
+      background-color var(--transition),
+      color var(--transition);
+  }
+}
+
 @layer base {
   *,
   ::before,
@@ -603,4 +611,51 @@ dialog.app-drawer::backdrop {
   padding: 0;
   border: 0;
   white-space: nowrap;
+}
+
+.product-tablist {
+  display: flex;
+  gap: 0.25rem;
+  padding-block: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 0.25rem;
+  scroll-snap-type: inline proximity;
+}
+.product-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+.product-tab:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.product-tab[aria-selected='true'] {
+  color: var(--primary);
+}
+.product-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.5rem 0;
+  border-block-end: 3px solid var(--primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-tab {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .product-tab[aria-selected='true']::after {
+    border-color: CanvasText;
+  }
 }

@@ -1,4 +1,4 @@
-import { useCan } from '@/Lib/can';
+﻿import { useCan } from '@/Lib/can';
 import companyRoutes from '@/routes/settings/company';
 import preferencesRoutes from '@/routes/settings/preferences';
 import { ModuleTabs, type ModuleTab } from '@/Components/Common/ModuleTabs';

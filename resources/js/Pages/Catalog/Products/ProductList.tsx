@@ -1,24 +1,28 @@
+﻿import { Link } from '@inertiajs/react';
+import { Eye, Pencil, Plus } from 'lucide-react';
 import { Button } from '@/Components/ui/Button';
 import { Card } from '@/Components/ui/Card';
 import { Pagination } from '@/Components/Common/Pagination';
-import { EditAction, RowActions, ToggleAction, ViewAction } from '@/Components/Common/RowActions';
+import { RowActions, ToggleAction } from '@/Components/Common/RowActions';
 import { CatalogFilters } from '@/Components/Catalog/CatalogFilters';
 import { CatalogTable, type CatalogColumn } from '@/Components/Catalog/CatalogTable';
 import type { CrudRoutes, Filters, Option } from '@/Components/Catalog/types';
+import type { RouteQueryOptions } from '@/wayfinder';
 import type { Paginated } from '@/Types/app';
 import type { ProductRecord } from './types';
 
 type Props = {
   records: Paginated<ProductRecord>;
   filters: Filters;
-  routes: CrudRoutes;
+  routes: CrudRoutes & {
+    create: (options?: RouteQueryOptions) => { url: string };
+    show: (id: number, options?: RouteQueryOptions) => { url: string };
+    edit: (id: number, options?: RouteQueryOptions) => { url: string };
+  };
   categories: Option[];
   canCreate: boolean;
   canEdit: boolean;
   canToggle: boolean;
-  onCreate: () => void;
-  onView: (record: ProductRecord) => void;
-  onEdit: (record: ProductRecord) => void;
   onToggle: (record: ProductRecord) => void;
 };
 
@@ -32,12 +36,22 @@ const columns: CatalogColumn<ProductRecord>[] = [
   { key: 'active', label: 'Estado', render: (record) => (record.active ? 'Activo' : 'Inactivo'), sortKey: 'active' }
 ];
 
+const actionClass =
+  'inline-flex items-center justify-center rounded-md border border-[var(--border)] bg-[var(--panel-alt)] p-2 text-[var(--muted)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text)]';
+
 export function ProductList(props: Props) {
   return (
     <Card>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-[var(--muted)]">Gestiona productos, atributos técnicos e imágenes.</p>
-        {props.canCreate && <Button onClick={props.onCreate}>Nuevo producto</Button>}
+        {props.canCreate && (
+          <Link href={props.routes.create({ mergeQuery: {} }).url}>
+            <Button type="button">
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Nuevo producto
+            </Button>
+          </Link>
+        )}
       </div>
       <CatalogFilters filters={props.filters} indexRoute={props.routes.index} categories={props.categories} />
       <CatalogTable
@@ -62,15 +76,34 @@ export function ProductList(props: Props) {
               />
             )}
             <span className="flex flex-col">
-              <span className="font-medium">{record.name}</span>
+              <Link
+                href={props.routes.show(record.id, { mergeQuery: {} }).url}
+                className="font-medium text-[var(--text)] hover:underline"
+              >
+                {record.name}
+              </Link>
               <span className="text-xs text-[var(--muted)]">{record.code}</span>
             </span>
           </span>
         )}
         actions={(record) => (
           <RowActions>
-            <ViewAction subject={record.name} onClick={() => props.onView(record)} />
-            {props.canEdit && <EditAction subject={record.name} onClick={() => props.onEdit(record)} />}
+            <Link
+              href={props.routes.show(record.id, { mergeQuery: {} }).url}
+              className={actionClass}
+              aria-label={`Ver ${record.name}`}
+            >
+              <Eye className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            {props.canEdit && (
+              <Link
+                href={props.routes.edit(record.id, { mergeQuery: {} }).url}
+                className={actionClass}
+                aria-label={`Editar ${record.name}`}
+              >
+                <Pencil className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
             {props.canToggle && (
               <ToggleAction subject={record.name} active={record.active} onClick={() => props.onToggle(record)} />
             )}

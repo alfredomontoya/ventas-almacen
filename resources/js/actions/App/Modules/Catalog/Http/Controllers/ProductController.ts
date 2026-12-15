@@ -43,8 +43,51 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see \App\Modules\Catalog\Http\Controllers\ProductController::store
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::create
  * @see app/Modules/Catalog/Http/Controllers/ProductController.php:51
+ * @route '/products/create'
+ */
+export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: create.url(options),
+    method: 'get',
+})
+
+create.definition = {
+    methods: ["get","head"],
+    url: '/products/create',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::create
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:51
+ * @route '/products/create'
+ */
+create.url = (options?: RouteQueryOptions) => {
+    return create.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::create
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:51
+ * @route '/products/create'
+ */
+create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: create.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::create
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:51
+ * @route '/products/create'
+ */
+create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: create.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::store
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:79
  * @route '/products'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +102,7 @@ store.definition = {
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::store
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:51
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:79
  * @route '/products'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -68,7 +111,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::store
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:51
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:79
  * @route '/products'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -77,8 +120,142 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 })
 
 /**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::show
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:58
+ * @route '/products/{product}'
+ */
+export const show = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+
+show.definition = {
+    methods: ["get","head"],
+    url: '/products/{product}',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::show
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:58
+ * @route '/products/{product}'
+ */
+show.url = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { product: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { product: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    product: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        product: typeof args.product === 'object'
+                ? args.product.id
+                : args.product,
+                }
+
+    return show.definition.url
+            .replace('{product}', parsedArgs.product.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::show
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:58
+ * @route '/products/{product}'
+ */
+show.get = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: show.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::show
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:58
+ * @route '/products/{product}'
+ */
+show.head = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: show.url(args, options),
+    method: 'head',
+})
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::edit
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:68
+ * @route '/products/{product}/edit'
+ */
+export const edit = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: edit.url(args, options),
+    method: 'get',
+})
+
+edit.definition = {
+    methods: ["get","head"],
+    url: '/products/{product}/edit',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::edit
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:68
+ * @route '/products/{product}/edit'
+ */
+edit.url = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { product: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { product: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    product: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        product: typeof args.product === 'object'
+                ? args.product.id
+                : args.product,
+                }
+
+    return edit.definition.url
+            .replace('{product}', parsedArgs.product.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::edit
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:68
+ * @route '/products/{product}/edit'
+ */
+edit.get = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: edit.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Modules\Catalog\Http\Controllers\ProductController::edit
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:68
+ * @route '/products/{product}/edit'
+ */
+edit.head = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: edit.url(args, options),
+    method: 'head',
+})
+
+/**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::update
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:67
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:98
  * @route '/products/{product}'
  */
 export const update = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -93,7 +270,7 @@ update.definition = {
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::update
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:67
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:98
  * @route '/products/{product}'
  */
 update.url = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -126,7 +303,7 @@ update.url = (args: { product: number | { id: number } } | [product: number | { 
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::update
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:67
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:98
  * @route '/products/{product}'
  */
 update.put = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -135,7 +312,7 @@ update.put = (args: { product: number | { id: number } } | [product: number | { 
 })
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::update
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:67
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:98
  * @route '/products/{product}'
  */
 update.patch = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -145,7 +322,7 @@ update.patch = (args: { product: number | { id: number } } | [product: number | 
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::toggle
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:93
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:125
  * @route '/products/{product}/toggle'
  */
 export const toggle = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -160,7 +337,7 @@ toggle.definition = {
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::toggle
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:93
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:125
  * @route '/products/{product}/toggle'
  */
 toggle.url = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -193,7 +370,7 @@ toggle.url = (args: { product: number | { id: number } } | [product: number | { 
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::toggle
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:93
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:125
  * @route '/products/{product}/toggle'
  */
 toggle.patch = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -203,7 +380,7 @@ toggle.patch = (args: { product: number | { id: number } } | [product: number | 
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::deleteImage
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:85
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:117
  * @route '/product-images/{productImage}'
  */
 export const deleteImage = (args: { productImage: number | { id: number } } | [productImage: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -218,7 +395,7 @@ deleteImage.definition = {
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::deleteImage
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:85
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:117
  * @route '/product-images/{productImage}'
  */
 deleteImage.url = (args: { productImage: number | { id: number } } | [productImage: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -251,13 +428,13 @@ deleteImage.url = (args: { productImage: number | { id: number } } | [productIma
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::deleteImage
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:85
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:117
  * @route '/product-images/{productImage}'
  */
 deleteImage.delete = (args: { productImage: number | { id: number } } | [productImage: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: deleteImage.url(args, options),
     method: 'delete',
 })
-const ProductController = { index, store, update, toggle, deleteImage }
+const ProductController = { index, create, store, show, edit, update, toggle, deleteImage }
 
 export default ProductController

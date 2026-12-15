@@ -1,4 +1,4 @@
-import { Package } from 'lucide-react';
+﻿import { Package } from 'lucide-react';
 import { money } from './format';
 import type { PublicProduct } from './types';
 
@@ -29,7 +29,9 @@ function ProductCard({ product }: { product: PublicProduct }) {
         </p>
         <h3 className="text-base font-semibold leading-tight">{product.name}</h3>
         {product.measure ? <p className="text-sm text-[var(--muted)]">Medida {product.measure}</p> : null}
-        <p className="font-display mt-auto pt-3 text-2xl font-bold text-[var(--primary)]">{money(product.sale_price)}</p>
+        <p className="font-display mt-auto pt-3 text-2xl font-bold text-[var(--primary)]">
+          {money(product.sale_price)}
+        </p>
       </div>
     </li>
   );

@@ -1,4 +1,4 @@
-import { Head, useForm, usePage } from '@inertiajs/react';
+﻿import { Head, useForm, usePage } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 import { FormErrorSummary } from '@/Components/Catalog/FormErrorSummary';
@@ -13,6 +13,7 @@ import { PosCreditFields } from './PosCreditFields';
 import { PosSaleFields } from './PosSaleFields';
 import { buildCreditPayload, defaultCreditValues, validateCreditTerms } from './posCredit';
 import { buildPayments, defaultWarehouse, tenderedAmount, today, toNumber, validatePosSale } from './posUtils';
+import { SalesTabs } from './SalesTabs';
 import { usePosCart } from './usePosCart';
 import type {
   CreditDefaults,
@@ -129,10 +130,11 @@ export default function SalesPos({ customers, warehouses, products, combos, serv
   return (
     <AppLayout title="Nueva venta">
       <Head title="Nueva venta" />
+      <SalesTabs />
       <form className="space-y-4" onSubmit={submit} noValidate>
         <FormErrorSummary errors={form.errors} />
         {clientError ? (
-          <p role="alert" className="rounded-md border border-[var(--danger)] p-3 text-sm text-[var(--danger)]">
+          <p role="alert" className="rounded-lg border border-[var(--danger)] p-3 text-sm text-[var(--danger)]">
             {clientError}
           </p>
         ) : null}

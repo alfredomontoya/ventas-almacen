@@ -1,4 +1,4 @@
-import { SimpleCatalogManager } from '@/Components/Catalog/SimpleCatalogManager';
+﻿import { SimpleCatalogManager } from '@/Components/Catalog/SimpleCatalogManager';
 import { CatalogTabs } from '@/Components/Catalog/CatalogTabs';
 import { ActionLink } from '@/Components/Phase4/ActionLink';
 import { useCan } from '@/Lib/can';

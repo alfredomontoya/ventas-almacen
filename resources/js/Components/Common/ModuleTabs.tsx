@@ -4,6 +4,7 @@ import type { RouteDefinition } from '@/wayfinder';
 export type ModuleTab = {
   label: string;
   href: RouteDefinition<'get'>;
+  activeWhen?: (path: string) => boolean;
 };
 
 export function ModuleTabs({ ariaLabel, tabs }: { ariaLabel: string; tabs: ModuleTab[] }) {
@@ -18,7 +19,9 @@ export function ModuleTabs({ ariaLabel, tabs }: { ariaLabel: string; tabs: Modul
     <nav aria-label={ariaLabel} className="mb-4 border-b border-[var(--border)]">
       <ul className="-mb-px flex flex-wrap gap-1">
         {tabs.map((tab) => {
-          const active = path === tab.href.url || path.startsWith(`${tab.href.url}/`);
+          const active = tab.activeWhen
+            ? tab.activeWhen(path)
+            : path === tab.href.url || path.startsWith(`${tab.href.url}/`);
 
           return (
             <li key={tab.href.url}>

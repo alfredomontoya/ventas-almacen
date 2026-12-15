@@ -1,8 +1,8 @@
-import { Head, useForm } from '@inertiajs/react';
+﻿import { Head, useForm } from '@inertiajs/react';
+import { FieldError } from '@/Components/Common/FieldError';
 import { Button } from '@/Components/ui/Button';
 import { Input } from '@/Components/ui/Input';
 import { Label } from '@/Components/ui/Label';
-import { FieldError } from '@/Components/Common/FieldError';
 
 type Props = { token: string; email: string };
 
@@ -14,11 +14,12 @@ export default function ResetPassword({ token, email }: Props) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] p-4">
       <Head title="Restablecer contraseña" />
-      <main className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--panel)] p-6 shadow-sm">
-        <h1 className="mb-4 text-2xl font-semibold">Restablecer contraseña</h1>
-        <form onSubmit={submit} className="space-y-4" noValidate>
+      <main className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 shadow-[var(--shadow)]">
+        <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-[var(--muted)] uppercase">Acceso</p>
+        <h1 className="font-display text-3xl font-bold tracking-tight uppercase">Restablecer contraseña</h1>
+        <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
           <div>
             <Label htmlFor="email">Correo</Label>
             <Input
@@ -27,6 +28,9 @@ export default function ResetPassword({ token, email }: Props) {
               autoComplete="username"
               value={form.data.email}
               onChange={(e) => form.setData('email', e.target.value)}
+              aria-invalid={!!form.errors.email}
+              aria-describedby={form.errors.email ? 'email-err' : undefined}
+              required
             />
             <FieldError id="email-err" message={form.errors.email} />
           </div>
@@ -38,6 +42,9 @@ export default function ResetPassword({ token, email }: Props) {
               autoComplete="new-password"
               value={form.data.password}
               onChange={(e) => form.setData('password', e.target.value)}
+              aria-invalid={!!form.errors.password}
+              aria-describedby={form.errors.password ? 'password-err' : undefined}
+              required
             />
             <FieldError id="password-err" message={form.errors.password} />
           </div>
@@ -49,6 +56,7 @@ export default function ResetPassword({ token, email }: Props) {
               autoComplete="new-password"
               value={form.data.password_confirmation}
               onChange={(e) => form.setData('password_confirmation', e.target.value)}
+              required
             />
           </div>
           <Button type="submit" disabled={form.processing} className="w-full">

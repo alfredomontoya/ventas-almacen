@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function (): void {
         ->except(['create', 'edit', 'show', 'destroy']);
     Route::patch('vehicle-types/{vehicleType}/toggle', [VehicleTypeController::class, 'toggle'])->name('vehicle-types.toggle');
 
-    Route::resource('products', ProductController::class)->except(['create', 'edit', 'show', 'destroy']);
+    Route::resource('products', ProductController::class)->except(['destroy']);
     Route::patch('products/{product}/toggle', [ProductController::class, 'toggle'])->name('products.toggle');
     Route::delete('product-images/{productImage}', [ProductController::class, 'deleteImage'])->name('product-images.destroy');
 

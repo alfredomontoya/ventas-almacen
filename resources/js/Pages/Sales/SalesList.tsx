@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+﻿import { Link } from '@inertiajs/react';
 import { CatalogTable, type CatalogColumn } from '@/Components/Catalog/CatalogTable';
 import { Pagination } from '@/Components/Common/Pagination';
 import { ActionLink } from '@/Components/Phase4/ActionLink';
@@ -56,7 +56,7 @@ export function SalesList({ records, filters, canCreate }: Props) {
           canCreate ? (
             <Link
               href={sales.pos()}
-              className="inline-flex items-center rounded-md bg-[var(--primary)] px-3 py-2 text-sm font-medium text-[var(--primary-contrast)]"
+              className="inline-flex items-center rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-medium text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)]"
             >
               Nueva venta
             </Link>

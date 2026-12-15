@@ -1,4 +1,4 @@
-import type { PublicCompany } from './types';
+﻿import type { PublicCompany } from './types';
 
 const fallbackMission =
   'Ofrecer llantas y servicios automotrices de calidad, con asesoría honesta y precios justos para cada cliente.';

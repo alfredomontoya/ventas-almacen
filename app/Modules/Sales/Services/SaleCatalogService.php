@@ -34,7 +34,9 @@ class SaleCatalogService
                 'category' => $product->category?->name,
                 'measure' => $product->measure,
                 'price' => (string) $product->sale_price,
-                'image_url' => $this->imageUrl($product->images->first()),
+                'image_url' => $this->imageUrl(
+                    $product->images->firstWhere('is_primary', true) ?? $product->images->first()
+                ),
                 'stocks' => $product->inventory->map(fn (Inventory $row): array => [
                     'warehouse_id' => (int) $row->warehouse_id,
                     'quantity' => (int) $row->quantity,

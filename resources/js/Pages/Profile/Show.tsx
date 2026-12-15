@@ -1,12 +1,12 @@
-import { Head, useForm } from '@inertiajs/react';
+﻿import { Head, useForm } from '@inertiajs/react';
 import { useEffect } from 'react';
-import AppLayout from '@/Components/Layouts/AppLayout';
-import { Card } from '@/Components/ui/Card';
-import { Button } from '@/Components/ui/Button';
-import { Input } from '@/Components/ui/Input';
-import { Label } from '@/Components/ui/Label';
 import { FieldError } from '@/Components/Common/FieldError';
 import { ThemeToggle } from '@/Components/Common/ThemeToggle';
+import AppLayout from '@/Components/Layouts/AppLayout';
+import { Button } from '@/Components/ui/Button';
+import { Card } from '@/Components/ui/Card';
+import { Input } from '@/Components/ui/Input';
+import { Label } from '@/Components/ui/Label';
 
 type Props = {
   profile: {
@@ -49,6 +49,7 @@ export default function ProfileShow({ profile }: Props) {
                 onChange={(e) => profileForm.setData('name', e.target.value)}
                 aria-invalid={!!profileForm.errors.name}
                 aria-describedby={profileForm.errors.name ? 'p-name-err' : undefined}
+                required
               />
               <FieldError id="p-name-err" message={profileForm.errors.name} />
             </div>
@@ -60,6 +61,7 @@ export default function ProfileShow({ profile }: Props) {
                 onChange={(e) => profileForm.setData('username', e.target.value)}
                 aria-invalid={!!profileForm.errors.username}
                 aria-describedby={profileForm.errors.username ? 'p-user-err' : undefined}
+                required
               />
               <FieldError id="p-user-err" message={profileForm.errors.username} />
             </div>
@@ -72,6 +74,7 @@ export default function ProfileShow({ profile }: Props) {
                 onChange={(e) => profileForm.setData('email', e.target.value)}
                 aria-invalid={!!profileForm.errors.email}
                 aria-describedby={profileForm.errors.email ? 'p-email-err' : undefined}
+                required
               />
               <FieldError id="p-email-err" message={profileForm.errors.email} />
             </div>
@@ -99,6 +102,7 @@ export default function ProfileShow({ profile }: Props) {
                 onChange={(e) => pwdForm.setData('current_password', e.target.value)}
                 aria-invalid={!!pwdForm.errors.current_password}
                 aria-describedby={pwdForm.errors.current_password ? 'p-cur-err' : undefined}
+                required
               />
               <FieldError id="p-cur-err" message={pwdForm.errors.current_password} />
             </div>
@@ -112,6 +116,7 @@ export default function ProfileShow({ profile }: Props) {
                 onChange={(e) => pwdForm.setData('password', e.target.value)}
                 aria-invalid={!!pwdForm.errors.password}
                 aria-describedby={pwdForm.errors.password ? 'p-new-err' : undefined}
+                required
               />
               <FieldError id="p-new-err" message={pwdForm.errors.password} />
             </div>
@@ -123,6 +128,7 @@ export default function ProfileShow({ profile }: Props) {
                 autoComplete="new-password"
                 value={pwdForm.data.password_confirmation}
                 onChange={(e) => pwdForm.setData('password_confirmation', e.target.value)}
+                required
               />
             </div>
             <Button type="submit" disabled={pwdForm.processing}>
@@ -133,11 +139,13 @@ export default function ProfileShow({ profile }: Props) {
             <p className="mb-2 text-sm font-medium">Tema</p>
             <ThemeToggle />
           </div>
-          <div className="mt-4 text-sm text-[var(--muted)]">
+          <div className="mt-4 space-y-1 text-sm text-[var(--muted)]">
             <p>Roles: {profile.roles.join(', ') || '-'}</p>
             {profile.employee && (
               <p>
-                Empleado: {profile.employee.code} {profile.employee.area ? `· ${profile.employee.area}` : ''}
+                Empleado: {profile.employee.code}
+                {profile.employee.area ? ` · ${profile.employee.area}` : ''}
+                {profile.employee.position ? ` · ${profile.employee.position}` : ''}
               </p>
             )}
           </div>

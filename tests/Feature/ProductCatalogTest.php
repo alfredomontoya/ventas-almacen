@@ -48,6 +48,77 @@ class ProductCatalogTest extends TestCase
         Storage::disk('public')->assertExists($image->path);
     }
 
+    public function test_first_uploaded_image_is_primary_when_none_is_chosen(): void
+    {
+        Storage::fake('public');
+        $category = Category::factory()->create();
+
+        $this->actingAs($this->admin())
+            ->post(route('products.store'), $this->payload($category, [
+                'images' => [
+                    UploadedFile::fake()->image('primera.jpg'),
+                    UploadedFile::fake()->image('segunda.jpg'),
+                    UploadedFile::fake()->image('tercera.jpg'),
+                ],
+            ]))
+            ->assertRedirect();
+
+        $product = Product::query()->where('code', 'PRD-TEST-1')->firstOrFail();
+        $images = $product->images()->orderBy('sort_order')->get();
+
+        $this->assertCount(3, $images);
+        $this->assertTrue($images[0]->is_primary);
+        $this->assertFalse($images[1]->is_primary);
+        $this->assertFalse($images[2]->is_primary);
+    }
+
+    public function test_superadmin_can_choose_which_uploaded_image_is_primary(): void
+    {
+        Storage::fake('public');
+        $category = Category::factory()->create();
+
+        $response = $this->actingAs($this->admin())
+            ->post(route('products.store', ['q' => 'llanta']), $this->payload($category, [
+                'images' => [
+                    UploadedFile::fake()->image('primera.jpg'),
+                    UploadedFile::fake()->image('segunda.jpg'),
+                ],
+                'primary_image_index' => 1,
+            ]));
+
+        $product = Product::query()->where('code', 'PRD-TEST-1')->firstOrFail();
+        $images = $product->images()->orderBy('sort_order')->get();
+
+        $response->assertRedirect(route('products.show', ['product' => $product, 'q' => 'llanta']));
+        $this->assertCount(2, $images);
+        $this->assertFalse($images[0]->is_primary);
+        $this->assertTrue($images[1]->is_primary);
+    }
+
+    public function test_uploaded_image_can_become_primary_on_update(): void
+    {
+        Storage::fake('public');
+        $product = Product::factory()->create();
+        $existing = ProductImage::factory()->create(['product_id' => $product->id, 'is_primary' => true]);
+
+        $this->actingAs($this->admin())
+            ->put(route('products.update', $product), $this->payload($product->category, [
+                'code' => $product->code,
+                'sku' => $product->sku,
+                'image_entries' => [
+                    ['id' => $existing->id, 'is_primary' => true, 'sort_order' => 0, 'remove' => false],
+                ],
+                'images' => [UploadedFile::fake()->image('nueva.jpg')],
+                'primary_image_index' => 0,
+            ]))
+            ->assertRedirect();
+
+        $newImage = $product->images()->where('id', '!=', $existing->id)->firstOrFail();
+
+        $this->assertFalse((bool) $existing->fresh()->is_primary);
+        $this->assertTrue((bool) $newImage->is_primary);
+    }
+
     public function test_product_requires_unique_codes_and_matching_subcategory(): void
     {
         $category = Category::factory()->create();
@@ -87,6 +158,37 @@ class ProductCatalogTest extends TestCase
             'is_primary' => true,
             'sort_order' => 5,
         ]);
+    }
+
+    public function test_superadmin_can_update_product_without_changing_name_when_removing_images(): void
+    {
+        Storage::fake('public');
+        $product = Product::factory()->create(['name' => 'JUEGO DE LLAVES DE DATO']);
+        $image = ProductImage::factory()->create(['product_id' => $product->id, 'is_primary' => true]);
+
+        $this->actingAs($this->admin())
+            ->post(route('products.update', $product), $this->payload($product->category, [
+                'name' => $product->name,
+                'code' => $product->code,
+                'sku' => $product->sku,
+                'image_entries' => [
+                    ['id' => $image->id, 'is_primary' => true, 'sort_order' => 0, 'remove' => true],
+                ],
+            ]), ['X-HTTP-Method-Override' => 'PUT'])
+            ->assertRedirect(route('products.show', $product))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseMissing('product_images', ['id' => $image->id]);
+        $this->assertSame('JUEGO DE LLAVES DE DATO', $product->fresh()->name);
+    }
+
+    public function test_product_validation_messages_are_in_spanish(): void
+    {
+        $category = Category::factory()->create();
+
+        $this->actingAs($this->admin())
+            ->post(route('products.store'), $this->payload($category, ['name' => '']))
+            ->assertSessionHasErrors(['name' => 'El campo nombre es obligatorio.']);
     }
 
     public function test_user_without_permission_cannot_update_product(): void

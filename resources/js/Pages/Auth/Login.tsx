@@ -23,9 +23,7 @@ export default function Login() {
           Ventas Almacén
         </Link>
         <div>
-          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[var(--accent)] uppercase">
-            Sistema integral
-          </p>
+          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[var(--accent)] uppercase">Sistema integral</p>
           <h1 className="display-title max-w-lg text-5xl text-white">Control total de tu operación.</h1>
           <ul className="mt-8 space-y-3 text-sm text-white/80">
             <li className="flex items-center gap-2">

@@ -84,7 +84,7 @@ export function ContactSection({ company }: { company: PublicCompany }) {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] px-3 py-2 text-sm font-medium hover:bg-[var(--hover)]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--hover)]"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" /> {label}
                 </a>

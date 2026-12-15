@@ -1,8 +1,8 @@
-import { Head, useForm } from '@inertiajs/react';
+﻿import { Head, useForm } from '@inertiajs/react';
+import { FieldError } from '@/Components/Common/FieldError';
 import { Button } from '@/Components/ui/Button';
 import { Input } from '@/Components/ui/Input';
 import { Label } from '@/Components/ui/Label';
-import { FieldError } from '@/Components/Common/FieldError';
 
 export default function ForgotPassword({ status }: { status?: string }) {
   const form = useForm({ email: '' });
@@ -12,12 +12,18 @@ export default function ForgotPassword({ status }: { status?: string }) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] p-4">
       <Head title="Recuperar contraseña" />
-      <main className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--panel)] p-6 shadow-sm">
-        <h1 className="mb-4 text-2xl font-semibold">Recuperar contraseña</h1>
-        {status && <p className="mb-4 text-sm text-[var(--ok)]">{status}</p>}
-        <form onSubmit={submit} className="space-y-4" noValidate>
+      <main className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 shadow-[var(--shadow)]">
+        <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-[var(--muted)] uppercase">Acceso</p>
+        <h1 className="font-display text-3xl font-bold tracking-tight uppercase">Recuperar contraseña</h1>
+        <p className="mt-2 text-sm text-[var(--muted)]">Te enviaremos un enlace para restablecer tu acceso.</p>
+        {status && (
+          <p className="mt-4 rounded-lg border border-[var(--ok)]/30 bg-[var(--ok)]/10 p-3 text-sm text-[var(--ok)]">
+            {status}
+          </p>
+        )}
+        <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
           <div>
             <Label htmlFor="email">Correo electrónico</Label>
             <Input
@@ -28,6 +34,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
               onChange={(e) => form.setData('email', e.target.value)}
               aria-invalid={!!form.errors.email}
               aria-describedby={form.errors.email ? 'email-err' : undefined}
+              required
             />
             <FieldError id="email-err" message={form.errors.email} />
           </div>

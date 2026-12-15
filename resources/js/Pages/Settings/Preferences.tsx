@@ -120,7 +120,7 @@ export default function PreferencesSettings({ preferences, defaults, warehouses,
               {densityOptions.map((option) => (
                 <label
                   key={option.value}
-                  className="flex cursor-pointer gap-3 rounded-md border border-[var(--border)] p-3 text-sm"
+                  className="flex cursor-pointer gap-3 rounded-lg border border-[var(--border)] bg-[var(--panel-alt)] p-3 text-sm"
                 >
                   <input
                     type="radio"

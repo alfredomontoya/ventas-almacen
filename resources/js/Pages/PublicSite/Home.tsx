@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+﻿import { Head } from '@inertiajs/react';
 import PublicLayout from '@/Components/Layouts/PublicLayout';
 import { AboutSection } from './AboutSection';
 import { ContactSection } from './ContactSection';

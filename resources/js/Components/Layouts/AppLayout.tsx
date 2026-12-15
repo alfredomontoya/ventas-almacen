@@ -27,7 +27,6 @@ export default function AppLayout({ title, children }: { title: string; children
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const savedTheme = auth.user?.theme;
 
-
   useEffect(() => {
     if (savedTheme) applyTheme(savedTheme);
   }, [savedTheme]);
@@ -189,4 +188,3 @@ export default function AppLayout({ title, children }: { title: string; children
     </div>
   );
 }
-

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::destroy
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:85
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:117
  * @route '/product-images/{productImage}'
  */
 export const destroy = (args: { productImage: number | { id: number } } | [productImage: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -16,7 +16,7 @@ destroy.definition = {
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::destroy
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:85
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:117
  * @route '/product-images/{productImage}'
  */
 destroy.url = (args: { productImage: number | { id: number } } | [productImage: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ destroy.url = (args: { productImage: number | { id: number } } | [productImage: 
 
 /**
 * @see \App\Modules\Catalog\Http\Controllers\ProductController::destroy
- * @see app/Modules/Catalog/Http/Controllers/ProductController.php:85
+ * @see app/Modules/Catalog/Http/Controllers/ProductController.php:117
  * @route '/product-images/{productImage}'
  */
 destroy.delete = (args: { productImage: number | { id: number } } | [productImage: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

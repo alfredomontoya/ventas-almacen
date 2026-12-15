@@ -1,4 +1,4 @@
-import { SimpleCatalogManager } from '@/Components/Catalog/SimpleCatalogManager';
+﻿import { SimpleCatalogManager } from '@/Components/Catalog/SimpleCatalogManager';
 import type { Filters, SimpleRecord } from '@/Components/Catalog/types';
 import routes from '@/routes/vehicle-types';
 import type { Paginated } from '@/Types/app';

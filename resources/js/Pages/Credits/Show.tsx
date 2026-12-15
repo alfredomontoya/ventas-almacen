@@ -1,4 +1,4 @@
-import { Head, router } from '@inertiajs/react';
+﻿import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/Components/Common/ConfirmDialog';
 import AppLayout from '@/Components/Layouts/AppLayout';
@@ -40,7 +40,7 @@ export default function CreditsShow({ credit }: Props) {
       <Head title={`Crédito ${credit.number}`} />
       <div className="space-y-4">
         {credit.overdue_count > 0 ? (
-          <p role="alert" className="rounded-md border border-[var(--danger)] p-3 text-sm text-[var(--danger)]">
+          <p role="alert" className="rounded-lg border border-[var(--danger)] p-3 text-sm text-[var(--danger)]">
             Este crédito tiene {credit.overdue_count} cuota(s) vencida(s).
           </p>
         ) : null}

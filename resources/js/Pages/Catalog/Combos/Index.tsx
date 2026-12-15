@@ -1,9 +1,9 @@
-import { Head, router } from '@inertiajs/react';
+﻿import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
-import AppLayout from '@/Components/Layouts/AppLayout';
 import { ConfirmDialog } from '@/Components/Common/ConfirmDialog';
 import { DetailDialog } from '@/Components/Common/DetailDialog';
 import { Dialog } from '@/Components/Common/Dialog';
+import AppLayout from '@/Components/Layouts/AppLayout';
 import { useCan } from '@/Lib/can';
 import type { Filters } from '@/Components/Catalog/types';
 import routes from '@/routes/combos';
@@ -70,7 +70,7 @@ export default function CombosIndex({ combos, products, filters }: Props) {
       >
         {viewing && viewing.items.length > 0 && (
           <div className="mt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Productos incluidos</p>
+            <p className="text-xs font-semibold tracking-wide text-[var(--muted)] uppercase">Productos incluidos</p>
             <ul className="mt-2 space-y-1 text-sm">
               {viewing.items.map((item) => (
                 <li key={item.id}>

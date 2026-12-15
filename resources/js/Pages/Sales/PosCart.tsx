@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+﻿import { Trash2 } from 'lucide-react';
 import { formatMoney, toNumber } from '@/Components/Phase4/format';
 import { Button } from '@/Components/ui/Button';
 import { Input } from '@/Components/ui/Input';
@@ -38,7 +38,7 @@ export function PosCart({
         className="max-h-[22rem] space-y-2 overflow-y-auto pr-1"
       >
         {items.map((item) => (
-          <div key={item.key} className="rounded-md border border-[var(--border)] p-2">
+          <div key={item.key} className="rounded-lg border border-[var(--border)] p-2">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{item.name}</p>
@@ -94,7 +94,7 @@ export function PosCart({
           </div>
         ))}
         {items.length === 0 ? (
-          <p className="rounded-md border border-dashed border-[var(--border)] p-4 text-sm text-[var(--muted)]">
+          <p className="rounded-lg border border-dashed border-[var(--border)] p-4 text-sm text-[var(--muted)]">
             Agrega productos, combos o servicios para iniciar la venta.
           </p>
         ) : null}

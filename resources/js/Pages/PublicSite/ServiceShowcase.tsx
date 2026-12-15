@@ -1,4 +1,4 @@
-import { Gauge, ShieldCheck, Sparkles, Timer, Wrench } from 'lucide-react';
+﻿import { Gauge, ShieldCheck, Sparkles, Timer, Wrench } from 'lucide-react';
 import { money } from './format';
 import type { PublicService } from './types';
 

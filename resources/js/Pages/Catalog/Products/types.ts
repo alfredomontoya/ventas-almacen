@@ -1,4 +1,4 @@
-import type { Option } from '@/Components/Catalog/types';
+﻿import type { Option } from '@/Components/Catalog/types';
 
 export type ProductImageRecord = {
   id: number;
@@ -17,6 +17,7 @@ export type ProductRecord = {
   category_id: number;
   category_name: string;
   subcategory_id: number | null;
+  subcategory_name?: string | null;
   brand_id: number | null;
   brand_name: string | null;
   model: string | null;
@@ -78,6 +79,7 @@ export type ProductFormValues = {
   featured: boolean;
   vehicle_types: number[];
   images: File[];
+  primary_image_index: number | null;
   image_entries: Array<{
     id: number;
     is_primary: boolean;

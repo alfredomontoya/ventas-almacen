@@ -13,7 +13,7 @@ export function ActionLink({ href, children, data }: Props) {
     <Link
       href={href}
       data={data}
-      className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--border)] px-3 py-2 text-sm font-medium text-[var(--text)]"
+      className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--panel-alt)] px-3 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--hover)]"
     >
       {children}
     </Link>

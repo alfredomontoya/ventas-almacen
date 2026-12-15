@@ -43,6 +43,7 @@ class ProductValidationRules
             'vehicle_types.*' => ['integer', Rule::exists('vehicle_types', 'id')->where('active', true)],
             'images' => ['nullable', 'array', 'max:5'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'primary_image_index' => ['nullable', 'integer', 'min:0', 'max:4'],
             'image_entries' => ['nullable', 'array'],
             'image_entries.*.id' => ['required', 'integer', 'exists:product_images,id'],
             'image_entries.*.is_primary' => ['boolean'],

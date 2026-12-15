@@ -1,6 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+﻿import { Head, Link } from '@inertiajs/react';
 import { formatMoney } from '@/Components/Phase4/format';
 import { Button } from '@/Components/ui/Button';
+import { useCan } from '@/Lib/can';
 import sales from '@/routes/sales';
 import { paymentRecordLabel, paymentStatusLabel, paymentTypeLabel, saleStatusLabel } from './format';
 import type { SaleDetailRecord, SaleReceiptCompany } from './types';
@@ -17,22 +18,32 @@ function Line({ label, value }: { label: string; value: string }) {
 }
 
 export default function SaleReceipt({ sale, company }: Props) {
+  const can = useCan();
+  const secondaryClass =
+    'inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--panel-alt)] px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--hover)]';
+
   return (
     <div className="min-h-screen bg-[var(--bg)] p-4 text-[var(--text)] print:bg-white print:p-0 print:text-black">
       <Head title={`Comprobante ${sale.number}`} />
       <div className="mx-auto max-w-3xl space-y-4">
-        <div className="flex flex-wrap gap-2 print:hidden">
-          <Link
-            href={sales.show(sale.id)}
-            className="inline-flex items-center rounded-md border border-[var(--border)] px-3 py-2 text-sm font-medium text-[var(--text)]"
-          >
-            Volver a la venta
+        <div role="group" aria-label="Acciones del comprobante" className="flex flex-wrap gap-2 print:hidden">
+          {can('sales.create') && (
+            <Link
+              href={sales.pos()}
+              prefetch="hover"
+              className="inline-flex items-center rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-[var(--primary-contrast)] hover:bg-[var(--primary-hover)]"
+            >
+              Nueva venta
+            </Link>
+          )}
+          <Link href={sales.show(sale.id)} className={secondaryClass}>
+            Ver venta
           </Link>
-          <Button type="button" onClick={() => window.print()}>
+          <Button type="button" variant="ghost" onClick={() => window.print()}>
             Imprimir
           </Button>
         </div>
-        <article className="rounded-xl border border-[var(--border)] bg-[var(--panel)] p-6 print:rounded-none print:border-0 print:bg-white print:p-0">
+        <article className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 shadow-[var(--shadow-sm)] print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
           <header className="border-b border-[var(--border)] pb-4 text-center print:border-black">
             <h1 className="text-xl font-semibold">{company.name}</h1>
             {company.nit ? <p className="text-sm">NIT: {company.nit}</p> : null}

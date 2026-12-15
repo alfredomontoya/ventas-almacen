@@ -11,6 +11,7 @@ import payments from '@/routes/payments';
 import sales from '@/routes/sales';
 import { SaleDetailsTable } from './SaleDetailsTable';
 import { SalePaymentsTable } from './SalePaymentsTable';
+import { SalesTabs } from './SalesTabs';
 import { SaleSummary } from './SaleSummary';
 import type { SaleDetailRecord, SalePayment } from './types';
 
@@ -41,6 +42,7 @@ export default function SalesShow({ sale }: Props) {
   return (
     <AppLayout title={`Venta ${sale.number}`}>
       <Head title={`Venta ${sale.number}`} />
+      <SalesTabs />
       <div className="space-y-4">
         <Card title="Cabecera">
           <SaleSummary sale={sale} />

@@ -1,4 +1,4 @@
-import type { useForm } from '@inertiajs/react';
+﻿import type { useForm } from '@inertiajs/react';
 import { FieldError } from '@/Components/Common/FieldError';
 import { Input } from '@/Components/ui/Input';
 import { Label } from '@/Components/ui/Label';
@@ -17,10 +17,22 @@ type TextFieldProps = {
   step?: string;
   min?: string;
   required?: boolean;
+  placeholder?: string;
   onChange: (value: string) => void;
 };
 
-export function TextField({ id, label, value, error, type = 'text', step, min, required, onChange }: TextFieldProps) {
+export function TextField({
+  id,
+  label,
+  value,
+  error,
+  type = 'text',
+  step,
+  min,
+  required,
+  placeholder,
+  onChange
+}: TextFieldProps) {
   return (
     <div>
       <Label htmlFor={id}>{label}</Label>
@@ -30,6 +42,7 @@ export function TextField({ id, label, value, error, type = 'text', step, min, r
         step={step}
         min={min}
         value={value}
+        placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}

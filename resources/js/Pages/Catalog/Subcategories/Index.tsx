@@ -1,4 +1,4 @@
-import { SimpleCatalogManager } from '@/Components/Catalog/SimpleCatalogManager';
+﻿import { SimpleCatalogManager } from '@/Components/Catalog/SimpleCatalogManager';
 import { CatalogTabs } from '@/Components/Catalog/CatalogTabs';
 import type { Filters, Option, SimpleRecord } from '@/Components/Catalog/types';
 import routes from '@/routes/subcategories';

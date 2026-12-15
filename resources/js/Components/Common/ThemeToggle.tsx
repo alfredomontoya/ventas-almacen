@@ -64,7 +64,7 @@ export function ThemeToggle({ persist = true, compact = false }: Props) {
             title={label}
             onClick={() => select(value)}
             className={[
-              'inline-flex items-center justify-center rounded-md transition-colors duration-150',
+              'inline-flex items-center justify-center rounded-lg transition-colors duration-150',
               compact ? 'h-8 w-8' : 'h-8 gap-1.5 px-2.5 text-xs font-medium',
               active
                 ? 'bg-[var(--primary)] text-[var(--primary-contrast)] shadow-[var(--shadow-sm)]'

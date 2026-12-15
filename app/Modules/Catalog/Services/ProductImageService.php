@@ -14,16 +14,28 @@ class ProductImageService
     /**
      * @param  list<UploadedFile>  $files
      */
-    public function add(Product $product, array $files): void
+    public function add(Product $product, array $files, ?int $primaryIndex = null): void
     {
+        if ($files === []) {
+            return;
+        }
+
+        $chosenIndex = $primaryIndex !== null && isset($files[$primaryIndex]) ? $primaryIndex : null;
+        $hasPrimary = $product->images()->where('is_primary', true)->exists();
         $nextOrder = (int) $product->images()->max('sort_order');
 
-        DB::transaction(function () use ($product, $files, &$nextOrder): void {
-            foreach ($files as $file) {
+        DB::transaction(function () use ($product, $files, $chosenIndex, $hasPrimary, &$nextOrder): void {
+            if ($chosenIndex !== null) {
+                $product->images()->where('is_primary', true)->update(['is_primary' => false]);
+            }
+
+            foreach ($files as $index => $file) {
                 $path = $this->images->store($file, 'products');
+                $isPrimary = $chosenIndex === $index || ($chosenIndex === null && ! $hasPrimary && $index === 0);
+
                 $product->images()->create([
                     'path' => $path,
-                    'is_primary' => $nextOrder === 0,
+                    'is_primary' => $isPrimary,
                     'sort_order' => ++$nextOrder,
                 ]);
             }

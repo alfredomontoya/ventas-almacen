@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+﻿import { Head, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import { FormErrorSummary } from '@/Components/Catalog/FormErrorSummary';
 import { ImageField } from '@/Components/Catalog/ImageField';

@@ -1,4 +1,4 @@
-import { SelectField, TextField } from '@/Components/Phase4/FormFields';
+﻿import { SelectField, TextField } from '@/Components/Phase4/FormFields';
 import { formatMoney } from '@/Components/Phase4/format';
 import { Card } from '@/Components/ui/Card';
 import { buildCreditPreview } from '@/Pages/Credits/creditUtils';
@@ -35,7 +35,7 @@ function Preview({ total, values }: { total: number; values: CreditFormValues })
   }
 
   return (
-    <div className="space-y-1 rounded-md border border-[var(--border)] p-3 text-sm">
+    <div className="space-y-1 rounded-lg border border-[var(--border)] p-3 text-sm">
       <div className="flex justify-between">
         <span className="text-[var(--muted)]">Capital financiado</span>
         <span className="font-medium">{formatMoney(principal)}</span>
@@ -73,7 +73,7 @@ export function PosCreditFields({ total, enabled, values, errors, onEnabledChang
             <label
               key={option.label}
               htmlFor={option.id}
-              className={`cursor-pointer rounded-md border px-3 py-2 text-sm ${
+              className={`cursor-pointer rounded-lg border px-3 py-2 text-sm ${
                 enabled === option.value ? 'border-[var(--primary)] font-medium' : 'border-[var(--border)]'
               }`}
             >
