@@ -126,6 +126,8 @@ type SidebarProps = {
   showCollapse?: boolean;
 };
 
+const appSlogan = 'Raíces firmes para hacer crecer tu negocio.';
+
 export function SidebarContent({
   onNavigate,
   collapsed = false,
@@ -135,7 +137,7 @@ export function SidebarContent({
   const can = useCan();
   const page = usePage<PageProps>();
   const url = String(page.url ?? '');
-  const auth = page.props.auth;
+  const { auth, appName } = page.props;
   const user = auth.user;
   const matches = (target: string) => url === target || url.startsWith(`${target}/`) || url.startsWith(`${target}?`);
 
@@ -158,16 +160,20 @@ export function SidebarContent({
       <div
         className={`flex items-center gap-3 border-b border-[var(--border)] px-4 py-4 ${collapsed ? 'justify-center px-2' : ''}`}
       >
-        <span
-          aria-hidden="true"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[var(--primary)] text-sm font-bold text-[var(--primary-contrast)]"
-        >
-          VA
-        </span>
+        <img
+          src="/favicon.svg?v=3"
+          alt=""
+          className="h-9 w-9 shrink-0 rounded-lg object-contain"
+          width={36}
+          height={36}
+          decoding="async"
+        />
         {!collapsed && (
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold tracking-tight text-[var(--text)]">Ventas Almacén</p>
-            <p className="truncate text-xs text-[var(--muted)]">Sistema empresarial</p>
+            <p className="truncate text-sm font-semibold tracking-tight text-[var(--text)]">{appName}</p>
+            <p className="truncate text-xs text-[var(--muted)]" title={appSlogan}>
+              {appSlogan}
+            </p>
           </div>
         )}
       </div>

@@ -21,11 +21,14 @@ const sections = [
 function Brand({ companyName, logoUrl }: { companyName: string; logoUrl: string | null }) {
   return (
     <a href="#inicio" aria-label={companyName} className="flex items-center gap-2">
-      {logoUrl ? (
-        <img src={logoUrl} alt="" className="h-9 w-auto" width={36} height={36} />
-      ) : (
-        <span aria-hidden="true" className="tread-band h-8 w-2 rounded" />
-      )}
+      <img
+        src={logoUrl ?? '/favicon.svg?v=3'}
+        alt=""
+        className="h-9 w-9 shrink-0 rounded-md object-contain"
+        width={36}
+        height={36}
+        decoding="async"
+      />
       <span className="font-display hidden text-xl font-bold tracking-tight uppercase sm:inline">{companyName}</span>
     </a>
   );

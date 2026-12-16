@@ -659,3 +659,100 @@ dialog.app-drawer::backdrop {
     border-color: CanvasText;
   }
 }
+
+/* Tajibo hero animation */
+.tajibo-crown {
+  transform-origin: 300px 350px;
+}
+
+.tajibo-petal {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes tajibo-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(0.7deg);
+  }
+}
+
+@keyframes tajibo-fall-a {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(18px, 160px) rotate(140deg);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-12px, 320px) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+@keyframes tajibo-fall-b {
+  0% {
+    transform: translate(0, 0) rotate(20deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-22px, 150px) rotate(-120deg);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(14px, 300px) rotate(-260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes tajibo-fall-c {
+  0% {
+    transform: translate(0, 0) rotate(-15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(12px, 140px) rotate(180deg);
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-18px, 280px) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tajibo-crown {
+    animation: tajibo-sway 6s ease-in-out infinite;
+  }
+
+  .tajibo-petal-a { animation: tajibo-fall-a 5.2s ease-in infinite; }
+  .tajibo-petal-b { animation: tajibo-fall-b 6.1s ease-in infinite 1.2s; }
+  .tajibo-petal-c { animation: tajibo-fall-c 4.8s ease-in infinite 2.4s; }
+  .tajibo-petal-d { animation: tajibo-fall-a 5.8s ease-in infinite 3.1s; }
+  .tajibo-petal-e { animation: tajibo-fall-b 5s ease-in infinite 0.7s; }
+  .tajibo-petal-f { animation: tajibo-fall-c 6.4s ease-in infinite 1.9s; }
+  .tajibo-petal-g { animation: tajibo-fall-a 4.9s ease-in infinite 4s; }
+  .tajibo-petal-h { animation: tajibo-fall-b 5.6s ease-in infinite 2.8s; }
+  .tajibo-petal-i { animation: tajibo-fall-c 5.3s ease-in infinite 0.4s; }
+  .tajibo-petal-j { animation: tajibo-fall-a 6s ease-in infinite 3.6s; }
+}

@@ -1,4 +1,4 @@
-﻿import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PageProps } from '@/Types/app';
 
@@ -12,7 +12,7 @@ vi.mock('@inertiajs/react', () => ({
 const { ThemeToggle } = await import('./ThemeToggle');
 
 function guest(): { props: PageProps } {
-  return { props: { auth: { user: null }, flash: {}, errors: {} } };
+  return { props: { appName: 'Tajibo', auth: { user: null }, flash: {}, errors: {} } };
 }
 
 function mockSystemTheme(isDark: boolean) {

@@ -92,7 +92,7 @@ const company: SaleReceiptCompany = {
 
 function pageWith(permissions: string[]): { props: PageProps } {
   return {
-    props: {
+    props: { appName: 'Tajibo',
       auth: {
         user: {
           id: 1,

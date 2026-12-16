@@ -29,6 +29,7 @@ export type UserPreferences = {
 };
 
 export type PageProps = {
+  appName: string;
   auth: {
     user: {
       id: number;

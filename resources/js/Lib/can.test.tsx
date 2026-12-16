@@ -9,7 +9,7 @@ vi.mock('@inertiajs/react', () => ({ usePage: () => usePageMock() }));
 const { useCan } = await import('./can');
 
 function pageWith(user: PageProps['auth']['user']) {
-  return { props: { auth: { user }, flash: {}, errors: {} } satisfies PageProps };
+  return { props: { appName: 'Tajibo', auth: { user }, flash: {}, errors: {} } satisfies PageProps };
 }
 
 const user = {

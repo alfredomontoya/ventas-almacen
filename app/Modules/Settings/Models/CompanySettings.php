@@ -39,7 +39,7 @@ class CompanySettings extends Model
     public static function defaults(): array
     {
         return [
-            'company_name' => 'Ventas Almacén',
+            'company_name' => 'Tajibo',
             'nit' => null,
             'address' => null,
             'phone' => null,

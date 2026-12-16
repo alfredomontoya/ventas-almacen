@@ -10,7 +10,7 @@ const { FlashToasts } = await import('./FlashToasts');
 
 function pageWith(flash: PageProps['flash']): { props: PageProps } {
   return {
-    props: {
+    props: { appName: 'Tajibo',
       auth: { user: null },
       flash,
       errors: {}

@@ -41,7 +41,7 @@ class PublicHomeService
     private function company(CompanySettings $settings): array
     {
         return [
-            'name' => $settings->company_name,
+            'name' => config('app.name', $settings->company_name),
             'nit' => $settings->nit,
             'address' => $settings->address,
             'phone' => $settings->phone,

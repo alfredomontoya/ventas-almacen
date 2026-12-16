@@ -32,7 +32,7 @@ const { UserMenu } = await import('./UserMenu');
 
 function authenticated(): { props: PageProps } {
   return {
-    props: {
+    props: { appName: 'Tajibo',
       auth: {
         user: {
           id: 1,

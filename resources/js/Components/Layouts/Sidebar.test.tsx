@@ -41,7 +41,7 @@ vi.mock('@inertiajs/react', () => ({
 function pageWith(url: string): { url: string; props: PageProps } {
   return {
     url,
-    props: {
+    props: { appName: 'Tajibo',
       auth: {
         user: {
           id: 1,
